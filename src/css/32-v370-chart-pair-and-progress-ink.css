@@ -1,0 +1,40 @@
+
+/* v3.3.70 — group the two bars of each year without changing annual spacing,
+   bar heights, source figures, history selection, or plotting scale.
+   Use the SAME two centered tracks for columns and labels. */
+@media (min-width:981px){
+  #dashboard-home #current-history-comparison .insight-hist-v-bars,
+  #dashboard-home #current-history-comparison .insight-hist-v-numbers{
+    grid-template-columns:repeat(2,minmax(0,52px));
+    column-gap:40px;
+    justify-content:center;
+  }
+  #dashboard-home #current-history-comparison .insight-hist-v-col{
+    width:46px;max-width:100%;
+  }
+}
+@media (min-width:701px) and (max-width:980px){
+  #dashboard-home #current-history-comparison .insight-hist-v-bars,
+  #dashboard-home #current-history-comparison .insight-hist-v-numbers{
+    grid-template-columns:repeat(2,minmax(0,42px));
+    column-gap:20px;
+    justify-content:center;
+  }
+  #dashboard-home #current-history-comparison .insight-hist-v-col{
+    width:40px;max-width:100%;
+  }
+}
+@media (min-width:451px) and (max-width:700px){
+  #dashboard-home #current-history-comparison .insight-hist-v-bars,
+  #dashboard-home #current-history-comparison .insight-hist-v-numbers{
+    grid-template-columns:repeat(2,minmax(0,46px));
+    column-gap:16px;
+    justify-content:center;
+  }
+}
+/* v3.3.71: only the percentages inside the '내 예산별 현황'
+   and '세부사업 예산현황' progress bars: 13.5px -> 14px. */
+#dashboard-home .simple-project-right .simple-project-progress-value,
+#dashboard-home #simple-modal:not(.stat-detail) .stat-metrics .simple-project-progress-value{
+  font-size:14px;
+}

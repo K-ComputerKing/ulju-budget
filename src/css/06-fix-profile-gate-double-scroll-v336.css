@@ -1,0 +1,9 @@
+
+/* v3.3.36: Keep a single scrollbar on the team profile picker.
+   The page behind the full-screen profile gate must not scroll.
+   The picker itself remains scrollable when teams exceed the viewport. */
+html:has(#profile-gate.show),
+body:has(#profile-gate.show){overflow:hidden !important;}
+#profile-gate.show{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;}
+/* While the team/user editor is open, only its content area should scroll. */
+#profile-gate.show:has(#profile-manager:not([hidden])){overflow:hidden;}

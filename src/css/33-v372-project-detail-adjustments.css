@@ -1,0 +1,71 @@
+
+/* v3.3.72: 세부사업 예산현황. No data/calculation changes. */
+#dashboard-home #simple-modal:not(.stat-detail) .simple-dialog{width:min(850px,100%)}
+#dashboard-home #simple-modal:not(.stat-detail) .simple-eyebrow{font-size:13px}
+/* Align the three control groups in the middle, with five times the former 8px spacing between groups. */
+#dashboard-home #simple-modal:not(.stat-detail) .stat-report-panel{
+  display:flex;align-items:center;justify-content:center;
+  column-gap:40px;row-gap:12px;flex-wrap:wrap;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-report-panel .stat-report-controls{
+  display:contents;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-fiscal-choice{
+  display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair,
+#dashboard-home #simple-modal:not(.stat-detail) .v372-action-pair{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;flex:0 0 auto;min-width:0;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-fiscal-choice label,
+#dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair label{
+  font-size:14px;font-weight:800;white-space:nowrap;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-fiscal-choice select,
+#dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair input[type="date"]{
+  box-sizing:border-box;font-size:14px;font-weight:800;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair input[type="date"]{
+  width:150px;min-width:150px;flex:0 0 150px;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .v372-action-pair button{
+  box-sizing:border-box;width:86px;min-width:86px;flex:0 0 86px;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-report-panel .stat-report-description,
+#dashboard-home #simple-modal:not(.stat-detail) .stat-report-panel .report-date-warning{
+  flex:0 0 100%;width:100%;text-align:right;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .simple-detail-note{
+  text-align:right;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-label .onsalim-stat-badge{
+  margin-left:16px !important;
+}
+/* Restore the ORIGINAL vertical spacing between the amount and progress bar.
+   Expand only the horizontal distance between the donut and the progress bar. */
+#dashboard-home #simple-modal:not(.stat-detail) .stat-metrics{column-gap:7px;row-gap:5px}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-metrics > .funding-mini-donut{
+  margin-right:calc(70% + 24px);
+}
+/* Keep this old button in DOM for event bindings; remove it from the user-facing UI. */
+#dashboard-home #simple-modal:not(.stat-detail) #simple-execution-from-modal{display:none!important}
+@media(max-width:750px){
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-report-panel{column-gap:40px;row-gap:12px}
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-metrics{column-gap:5px;row-gap:4px}
+}
+@media(max-width:460px){
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-report-panel{column-gap:20px;row-gap:12px;padding:12px 9px}
+  #dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair{flex-wrap:wrap;gap:8px;max-width:100%;}
+  #dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair input[type="date"]{
+    width:150px;min-width:150px;flex:0 0 150px;
+  }
+  #dashboard-home #simple-modal:not(.stat-detail) .v372-action-pair button{
+    flex:0 0 86px;width:86px;min-width:86px;
+  }
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-metrics{column-gap:4px;row-gap:3px}
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-metrics > .funding-mini-donut{
+    margin-right:calc(70% + 23px);
+  }
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-label .onsalim-stat-badge{margin-left:8px!important}
+}

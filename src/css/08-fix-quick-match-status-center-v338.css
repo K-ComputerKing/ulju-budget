@@ -1,0 +1,30 @@
+
+/* v3.3.38: '미확인 지출' 간단히 보기. Position the stage dot and label
+   at the centre of their reserved status area, relative to the WHOLE record,
+   instead of aligning them to the lower description line. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items > .review-quick-item .rq-record-info{
+  position:relative;
+  padding-right:100px; /* keep project and expense text clear of the stage column */
+}
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items > .review-quick-item .rq-expense-name{
+  display:block; /* stage is positioned in the reserved status column */
+  width:100%;
+}
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items > .review-quick-item .rq-expense-name .ex-stage{
+  position:absolute;
+  box-sizing:border-box;
+  top:50%;right:0;
+  width:96px;min-width:0;min-height:26px;
+  display:flex;align-items:center;justify-content:center;
+  gap:5px;margin:0;padding:0;
+  text-align:center;line-height:1.2;
+  transform:translateY(-50%) !important;
+}
+@media(max-width:460px){
+  #dashboard-home .review-quick:not(.full-mode) #review-quick-items > .review-quick-item .rq-record-info{
+    padding-right:84px;
+  }
+  #dashboard-home .review-quick:not(.full-mode) #review-quick-items > .review-quick-item .rq-expense-name .ex-stage{
+    width:80px;
+  }
+}

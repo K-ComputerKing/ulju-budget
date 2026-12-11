@@ -1,0 +1,95 @@
+
+
+/* v3.3.44 — Dashboard layout refinements; visual changes only. */
+/* 1. Date input matches the adjacent source select's 32px height.
+      Compact only the date field and native calendar affordance. */
+#dashboard-home .source-status .date-wrap {
+  width:130px;
+  min-width:130px;
+  max-width:100%;
+  height:32px;
+}
+#dashboard-home .source-status .date-wrap .funding-source-date {
+  height:32px;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  padding-left:3px!important;
+  padding-right:28px!important;
+  line-height:30px;
+  box-sizing:border-box;
+}
+#dashboard-home .source-status .date-calendar-symbol,
+#dashboard-home .source-status .date-native {
+  width:28px;
+  height:32px;
+}
+/* 2. Empty review message: vertical centre of the empty card,
+      while keeping its heading in the upper-left and its action on the right. */
+#dashboard-home .review-quick.rq-zero-state:not(.full-mode) .review-quick-head {
+  min-height:77px;
+  align-items:stretch;
+}
+#dashboard-home .review-quick.rq-zero-state:not(.full-mode) .review-quick-head > div:first-child {
+  position:relative;
+  flex:1 1 auto;
+  min-width:0;
+  min-height:77px;
+}
+#dashboard-home .review-quick.rq-zero-state:not(.full-mode) .review-quick-title {
+  margin:0;
+}
+#dashboard-home .review-quick.rq-zero-state:not(.full-mode) .review-quick-description {
+  position:absolute;
+  left:0;
+  top:50%;
+  width:100%;
+  transform:translateY(-50%);
+  margin:0;
+}
+#dashboard-home .review-quick.rq-zero-state:not(.full-mode) .review-quick-open {
+  align-self:center;
+}
+/* 3. Follow-up footnote right-aligned. Amount sits on the row's vertical
+      centreline with its record date immediately below, ~2px gap. */
+#dashboard-home .stalled-expense-card .stalled-foot {
+  text-align:right;
+}
+#dashboard-home .stalled-items .stalled-item .stalled-money-stack {
+  position:relative;
+  height:60px;
+  min-height:60px;
+  align-self:center;
+  justify-content:center;
+  gap:0;
+}
+#dashboard-home .stalled-items .stalled-item .stalled-money-stack .rq-amount.stalled-money {
+  flex:none;
+  line-height:1.45;
+}
+#dashboard-home .stalled-items .stalled-item .stalled-money-stack .stalled-context {
+  position:absolute;
+  top:calc(50% + 13px);
+  left:0;
+  right:0;
+  line-height:1.45;
+}
+/* 4. Shift the ring to the '정' character inset and nudge legend
+      half a character to the left without changing the metric card size. */
+@media (min-width:1211px) {
+  #dashboard-home .funding-metric .funding-pie { transform:translateX(17px); }
+  #dashboard-home .funding-metric .funding-legend { transform:translateX(-5px); }
+}
+@media (min-width:701px) and (max-width:1210px) {
+  #dashboard-home .funding-metric .funding-pie { transform:translateX(13px); }
+  #dashboard-home .funding-metric .funding-legend { transform:translateX(-4px); }
+}
+@media (max-width:700px) {
+  #dashboard-home .funding-metric .funding-pie { transform:translateX(4px); }
+  #dashboard-home .funding-metric .funding-legend { transform:translateX(-2px); }
+}
+@media (max-width:460px) {
+  #dashboard-home .review-quick.rq-zero-state:not(.full-mode) .review-quick-head,
+  #dashboard-home .review-quick.rq-zero-state:not(.full-mode) .review-quick-head > div:first-child {
+    min-height:91px;
+  }
+}

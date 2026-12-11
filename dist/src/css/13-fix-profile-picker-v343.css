@@ -1,0 +1,24 @@
+
+/* v3.3.43: Change only the user labels in Our Team Budget Box to the embedded
+   NanumGothic Bold at 13px. Increase picker avatars proportionately (~8%). */
+#profile-gate #profile-picker-cards .profile-card-name {
+  font-family:'NanumGothic','나눔고딕',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  max-width:114px;
+}
+#profile-gate #profile-picker-cards .profile-picture {
+  width:103px;
+  height:103px;
+  font-size:50px;
+}
+@media (max-width:700px) {
+  #profile-gate #profile-picker-cards .profile-card-wrap {width:100px;}
+  #profile-gate #profile-picker-cards .profile-card-wrap>.profile-card {width:98px;}
+  #profile-gate #profile-picker-cards .profile-picture {
+    width:94px;
+    height:94px;
+    font-size:44px;
+  }
+  #profile-gate #profile-picker-cards .profile-card-name {max-width:98px;}
+}

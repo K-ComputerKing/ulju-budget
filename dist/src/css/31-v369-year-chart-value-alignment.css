@@ -1,0 +1,68 @@
+
+/* v3.3.69: two bar values sit directly beneath their respective columns,
+   followed by the centered year label. Existing chart data/axes unchanged. */
+#dashboard-home #current-history-comparison .insight-hist-v-bars{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:end;
+  justify-items:center;
+  gap:6px;
+}
+#dashboard-home #current-history-comparison .insight-hist-v-col{
+  flex:none;
+  width:min(46px,70%);
+  min-width:0;
+  max-width:46px;
+  align-self:end;
+}
+#dashboard-home #current-history-comparison .insight-hist-v-numbers{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+  width:100%;
+  max-width:100%;
+  margin:9px 0 0;
+  padding:0 10px;
+  box-sizing:border-box;
+  text-align:center;
+  align-items:start;
+}
+#dashboard-home #current-history-comparison .insight-hist-v-numbers > span{
+  display:block;
+  min-width:0;
+  font-size:12px;
+  line-height:1.45;
+  font-weight:750;
+  color:#395a81;
+  white-space:nowrap;
+  text-align:center;
+}
+#dashboard-home #current-history-comparison .insight-hist-v-label{
+  margin:8px 0 7px;
+  text-align:center;
+}
+/* The fine print uses the same subdued gray as nearby secondary copy. */
+#dashboard-home #current-history-comparison .hist-compare-caption{
+  color:#8795a6;
+}
+@media(max-width:700px){
+  #dashboard-home #current-history-comparison .insight-hist-v-numbers{
+    padding-inline:5px;
+  }
+  #dashboard-home #current-history-comparison .insight-hist-v-col{
+    width:min(28px,68%);
+    max-width:28px;
+  }
+  #dashboard-home #current-history-comparison .insight-hist-v-numbers > span{
+    font-size:10px;
+    letter-spacing:-.3px;
+  }
+}
+@media(max-width:390px){
+  #dashboard-home #current-history-comparison .insight-hist-v-bars,
+  #dashboard-home #current-history-comparison .insight-hist-v-numbers{gap:2px;}
+  #dashboard-home #current-history-comparison .insight-hist-v-numbers > span{
+    font-size:8.5px;
+    letter-spacing:-.45px;
+  }
+}

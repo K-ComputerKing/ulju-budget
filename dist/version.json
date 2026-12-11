@@ -1,0 +1,8 @@
+{
+  "app": "ulju-onsalim",
+  "version": "v73",
+  "originalHtmlSha256": "0b3d1a3b65c414b85f13e7a8be0251f5bb61f37db84da82c1a115261966bb996",
+  "generatedAt": "2026-11-18T10:19:16.205Z",
+  "gitCommit": "b2d96e75a254",
+  "notes": "v73 HTML 원본을 분리 소스에서 바이트 단위로 동일하게 복원한 결과"
+}

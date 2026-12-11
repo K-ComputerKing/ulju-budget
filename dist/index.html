@@ -1,0 +1,467 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="app-version" content="3.3.74"><meta name="viewport" content="width=device-width,initial-scale=1"><title>울주온살림 — 울주군 공유 예산관리 시스템</title><link rel="stylesheet" href="./src/css/01-base.css">
+<link rel="stylesheet" href="./src/css/02-intro-onboarding-css.css" id="intro-onboarding-css">
+
+<link rel="stylesheet" href="./src/css/03-fix-rate-progress-spacing-v329.css" id="fix-rate-progress-spacing-v329">
+<link rel="stylesheet" href="./src/css/04-fix-stalled-expense-record-date-v334.css" id="fix-stalled-expense-record-date-v334">
+<link rel="stylesheet" href="./src/css/05-fix-expense-card-align-v335.css" id="fix-expense-card-align-v335">
+<link rel="stylesheet" href="./src/css/06-fix-profile-gate-double-scroll-v336.css" id="fix-profile-gate-double-scroll-v336">
+
+<link rel="stylesheet" href="./src/css/07-ulju-motion-v338.css" id="ulju-motion-v338">
+
+<link rel="stylesheet" href="./src/css/08-fix-quick-match-status-center-v338.css" id="fix-quick-match-status-center-v338">
+
+<link rel="stylesheet" href="./src/css/09-fix-profile-gate-actions-v339.css" id="fix-profile-gate-actions-v339">
+
+<link rel="stylesheet" href="./src/css/10-fix-profile-gate-title-edit-v340.css" id="fix-profile-gate-title-edit-v340">
+
+<link rel="stylesheet" href="./src/css/11-fix-profile-gate-v341.css" id="fix-profile-gate-v341">
+
+<link rel="stylesheet" href="./src/css/12-fix-profile-nickname-v342.css" id="fix-profile-nickname-v342">
+
+<link rel="stylesheet" href="./src/css/13-fix-profile-picker-v343.css" id="fix-profile-picker-v343">
+<link rel="stylesheet" href="./src/css/14-fix-dashboard-v344.css" id="fix-dashboard-v344"><link rel="stylesheet" href="./src/css/15-fix-dashboard-v345.css" id="fix-dashboard-v345">
+<link rel="stylesheet" href="./src/css/16-fix-dashboard-v346.css" id="fix-dashboard-v346">
+
+<link rel="stylesheet" href="./src/css/17-fix-dashboard-v347.css" id="fix-dashboard-v347">
+
+<link rel="stylesheet" href="./src/css/18-fix-dashboard-v348.css" id="fix-dashboard-v348">
+
+<link rel="stylesheet" href="./src/css/19-fix-dashboard-v349.css" id="fix-dashboard-v349">
+
+<link rel="stylesheet" href="./src/css/20-fix-shared-budget-v350.css" id="fix-shared-budget-v350">
+
+<link rel="stylesheet" href="./src/css/21-ulju-v352-shared-visibility.css" id="ulju-v352-shared-visibility">
+
+
+
+<link rel="stylesheet" href="./src/css/22-v355-budget-selection-patch.css" id="v355-budget-selection-patch">
+
+
+<link rel="stylesheet" href="./src/css/23-ulju-v361-review-zero-spacing.css" id="ulju-v361-review-zero-spacing">
+
+<link rel="stylesheet" href="./src/css/24-ulju-v362-stalled-card-typography.css" id="ulju-v362-stalled-card-typography">
+
+<link rel="stylesheet" href="./src/css/25-ulju-v363-stalled-card-compact.css" id="ulju-v363-stalled-card-compact">
+
+<link rel="stylesheet" href="./src/css/26-ulju-v364-unified-expense-cards.css" id="ulju-v364-unified-expense-cards">
+
+
+<link rel="stylesheet" href="./src/css/27-ulju-v365-expense-cards-shared.css" id="ulju-v365-expense-cards-shared">
+
+
+<link rel="stylesheet" href="./src/css/28-ulju-v366-expense-text-polish.css" id="ulju-v366-expense-text-polish">
+
+<link rel="stylesheet" href="./src/css/29-ulju-v367-expense-card-alignment.css" id="ulju-v367-expense-card-alignment">
+
+<link rel="stylesheet" href="./src/css/30-ulju-v368-polish.css" id="ulju-v368-polish">
+
+<link rel="stylesheet" href="./src/css/31-v369-year-chart-value-alignment.css" id="v369-year-chart-value-alignment">
+
+
+<link rel="stylesheet" href="./src/css/32-v370-chart-pair-and-progress-ink.css" id="v370-chart-pair-and-progress-ink">
+<link rel="stylesheet" href="./src/css/33-v372-project-detail-adjustments.css" id="v372-project-detail-adjustments">
+
+
+<link rel="stylesheet" href="./src/css/34-v374-project-detail-and-rate-refinements.css" id="v374-project-detail-and-rate-refinements">
+
+</head><body>
+
+
+
+<div id="dash-spend-modal" role="dialog" aria-modal="true" aria-label="집행 내역 입력"><form class="dash-modal-box" id="dash-spend-form"><h2>집행내역 기록</h2><p class="mod-hint">담당자가 확인한 금액만 입력하세요. 여기에 등록한 금액은 공식 집행액이 아닌 <b>자체 관리용 참고 수치</b>입니다.</p><label for="dash-spend-budget">내 예산 항목</label><select id="dash-spend-budget" required></select><label for="dash-spend-date">기록일</label><input id="dash-spend-date" type="date" required><label for="dash-spend-amount">집행액 (원)</label><input id="dash-spend-amount" type="number" min="1" step="1" placeholder="예: 150000" required><label for="dash-spend-desc">내용</label><input id="dash-spend-desc" maxlength="80" placeholder="예: 홍보물 제작비" required><div id="dash-spend-error"></div><div class="modal-acts"><button type="button" id="dash-spend-cancel">취소</button><button type="submit">장부에 기록</button></div></form></div>
+<section class="profile-gate show" id="profile-gate" role="dialog" aria-modal="true" aria-label="팀 담당자 프로필 선택">
+ <div class="profile-scene profile-picker-scene">
+  <div class="profile-heading-line">
+   <div class="profile-team-title">우리 팀 예산함 · <label class="profile-dept-inline profile-dept-change" title="부서명 또는 ▼를 눌러 변경"><span data-dept-name></span><span class="profile-dept-chevron" aria-hidden="true">▼</span><select id="dept-select" aria-label="부서 선택 및 변경"></select></label></div>
+  </div>
+  <h2>프로필을 선택하세요</h2>
+  <div class="profile-picker-toolbar"><button type="button" class="profile-link-btn profile-gate-edit" id="profile-manage-open">수정하기</button></div>
+  <div id="profile-picker-cards" class="profile-cards profile-group-stack"></div>
+  <div class="profile-gate-footer"><button type="button" class="profile-link-btn" id="app-notice-restore" title="상단 안내 띠 끄기" aria-controls="app-notice-bar" aria-pressed="true">안내 띠 끄기</button></div>
+ </div>
+ <section id="profile-manager" class="profile-manager" role="dialog" aria-modal="true" aria-label="팀과 사용자 편집" hidden>
+  <div class="profile-manager-frame">
+   <header class="profile-manager-head"><div><span class="profile-manager-kicker">프로필 관리</span><h2>팀과 사용자 편집</h2><p>카드를 끌어서 순서를 바꾸거나 다른 팀 칸으로 옮겨보세요.</p></div><button type="button" class="profile-manager-done" id="profile-manage-close">완료</button></header>
+   <div class="profile-manager-scroll">
+    <div id="profile-cards" class="profile-cards profile-group-stack"></div>
+    <div class="profile-gate-footer profile-manage-actions"><button type="button" class="profile-link-btn" id="profile-add-open">＋ 사용자 추가</button><button type="button" class="profile-link-btn" id="profile-team-add-open">＋ 팀 추가</button></div>
+    <div class="profile-team-add" id="profile-team-add" hidden><label for="profile-team-new-name">새 팀 이름</label><div class="profile-team-add-row"><input type="text" id="profile-team-new-name" maxlength="30" placeholder="예: 예방접종팀"/><button type="button" id="profile-team-create">팀 만들기</button><button type="button" id="profile-team-cancel">취소</button></div></div>
+    <div id="profile-create" class="profile-create"><label for="profile-new-name">담당자 이름</label><input id="profile-new-name" maxlength="30" placeholder="예: 예방접종 담당" autocomplete="off"/><div class="profile-icon-choices" id="profile-icon-choices"></div><div class="profile-create-actions"><button type="button" id="profile-delete" class="profile-delete profile-editor-delete" data-profile-delete-editor hidden>사용자 삭제</button><button type="button" class="primary" id="profile-create-save">저장</button><button type="button" id="profile-create-cancel">취소</button></div></div>
+    <p class="profile-manager-note">PC: 드래그 · 모바일: 카드를 길게 눌러 이동 · 키보드: 카드에서 방향키로 이동</p>
+   </div>
+  </div>
+ </section>
+</section>
+
+<div id="app-notice-bar" class="app-notice-bar" role="note"><span class="app-notice-main">참고용 예산관리 도구입니다 · 공식 예산·집행 금액은 <b>e호조</b> 기준으로 확인하세요 · 데이터는 이 브라우저에만 저장됩니다</span><span id="app-notice-extra" class="app-notice-extra"></span><span class="app-notice-right"><span id="app-version" class="app-version"></span><button type="button" id="app-notice-dismiss" class="app-notice-dismiss" hidden>숨기기</button></span></div>
+<header class="top"><div class="brand onsalim-brand"><button type="button" id="brand-home" class="brand-home" title="내 예산 대시보드로 이동" aria-label="울주온살림 홈으로 이동"><img class="brand-full-logo" alt="울주온살림" src="./src/assets/brand-logo.png"></button></div><div class="topright"><div class="fiscal-year-head"><label for="fiscal-year">회계연도</label><select id="fiscal-year" aria-label="회계연도 선택"><option value="2026">2026년</option><option value="2025">2025년</option><option value="2024">2024년</option></select></div><div class="demo-switch"><button id="open-profile-picker" type="button" title="담당자 프로필 선택"><span id="current-profile-avatar" class="profile-pill-avatar">🐻</span><span id="current-profile-name">나</span><span aria-hidden="true">▾</span></button><select id="account-switch" aria-label="담당자 전환" hidden></select></div><span class="tag hideonmobile" data-snapshot-budget>예산서</span><button id="open-guide-top" class="chipbtn" title="사용요령" aria-label="사용요령">❔</button><button id="open-wallet" class="chipbtn">▣ <span id="ownerlabel">나</span>의 예산함 <b class="roundbadge" id="mycount">0</b></button></div></header>
+<div class="app-shell">
+<nav class="side-nav" aria-label="예산 앱 화면 탐색">
+  <div class="side-label"><span class="side-heading-graphic" role="heading" aria-level="2">예산 관리</span><small id="share-side-role" class="share-side-role">(담당자)</small></div>
+  <button type="button" id="side-team" class="side-link" aria-label="우리 팀 예산함 · 사용자 선택"><span>우리 팀 예산함</span></button>
+  <div class="side-budget-group" aria-label="내 예산보기 메뉴">
+    <div class="side-budget-heading" role="heading" aria-level="3"><span>내 예산보기</span></div>
+    <div class="side-budget-subnav">
+      <button type="button" id="side-home" class="side-link side-budget-child active"><span>내 예산 현황</span></button>
+      <button type="button" id="side-shared" class="side-link side-budget-child"><span>공동 예산 현황</span></button>
+    </div>
+  </div>
+  <button type="button" id="side-highlight" class="side-link"><span>예산 선택·변경</span></button>
+  <button type="button" id="side-execution" class="side-link"><span>집행내역 연결</span></button>
+  <button type="button" id="side-import" class="side-link" aria-label="집행자료 업데이트"><span>집행자료 업데이트</span></button>
+  
+  <button type="button" id="side-recent" class="side-link"><span>최근 본 페이지</span></button>
+  <div class="side-separator"></div>
+  
+  <div class="side-tip"><div class="side-tip-icon">✦</div><strong>종이 예산서처럼</strong><span>사업명을 눌러 형광펜으로 표시하고, 선택한 예산을 한 번에 담아보세요.</span></div>
+  <div class="side-foot">2026 · <span data-dept-name>건강관리과</span><br>브라우저 내부 저장 · 외부 전송 없음</div>
+</nav>
+<main class="workspace dashboard-mode" id="main-workspace">
+<section id="history-view" class="history-view" aria-label="과거 회계연도 예산 및 지출 내역" hidden>
+  <div class="hist-heading"><div><span class="hist-eyebrow">회계연도별 자료</span><h2 id="hist-title">2025년 예산·집행현황</h2><p id="hist-source">부서 전체 · 예산서 및 연간 결의내역</p></div><span class="hist-readonly">조회 전용</span></div>
+  <div class="hist-kpis"><div class="hist-kpi"><span>예산액</span><strong id="hist-budget">—</strong></div><div class="hist-kpi"><span>반납 제외 결의액</span><strong id="hist-spent">—</strong></div><div class="hist-kpi"><span>차액</span><strong id="hist-balance">—</strong></div><div class="hist-kpi"><span>예산 대비 결의율</span><strong id="hist-rate">—</strong></div></div>
+  <div class="hist-controls"><label for="hist-cutoff">기준일</label><input id="hist-cutoff" type="date" aria-label="과거 집행내역 조회 기준일"><button id="hist-all" type="button">전체 기간</button><span class="hist-fine" title="반납 항목은 추이 분석에서 제외하며, 과목경정은 양수·음수를 유지해 순액으로 계산합니다. 공식 지급액과 다를 수 있습니다.">ⓘ 추이 분석 기준</span></div>
+  <div id="history-compare" class="hist-compare"></div>
+  <div class="hist-project-heading"><div><h3>세부사업별 현황</h3><p>사업을 누르면 통계목을, 통계목을 누르면 월별·건별 집행내역을 볼 수 있어요.</p></div><input id="hist-search" type="search" placeholder="사업·통계목 검색" aria-label="사업 또는 통계목 검색"></div>
+  <div id="history-projects" class="hist-projects"></div>
+  <p class="hist-footnote">※ 과거 연도는 부서 전체 자료이며 담당자별 배분 내역이 아닙니다. 결의액은 반납 제외·과목경정 순액 기준이며 지급확정액과 다릅니다. 예산서에서 확인되지 않은 과목은 임의로 예산을 배정하지 않았습니다. 자료에는 실제 지출 적요가 포함되어 있으니 HTML 파일 공유에 유의하세요.</p>
+</section>
+<div id="history-detail" class="hist-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hist-detail-title"><div class="hist-detail-scrim" data-hist-close></div><div class="hist-detail-shell"><div class="hist-detail-head"><div><small id="hist-detail-crumb">세부사업</small><h2 id="hist-detail-title">통계목 지출 상세</h2></div><button type="button" id="hist-detail-close" aria-label="지출 상세 닫기">×</button></div><div id="hist-detail-body" class="hist-detail-body"></div></div></div>
+<section id="dashboard-home" aria-label="내 예산 관리 현황">
+ <div class="dash-top"><div><div class="dash-eyebrow">TEAM BUDGET · 2026</div><h1 class="dash-title"><span class="dash-team-name">질병관리팀</span> · <span id="dash-owner-name">나</span>님, 안녕하세요.</h1><p class="dash-subtitle">내가 관리하는 예산과 집행 현황을 한눈에 확인하세요.</p></div><div class="dash-top-right"><span class="dash-chip">질병관리팀 · 공유 예산함</span><button id="dash-user-switch" class="dash-user"><span class="dash-avatar" id="dash-current-avatar">🐻</span><span id="dash-current-user">나</span> ▾</button><button type="button" class="dash-edit-profile-btn" id="dash-edit-profile" title="담당자 이름과 아이콘 수정">✎ 이름 수정</button></div></div>
+ <div class="source-status" aria-label="현재 적용된 자료 기준">
+ <div class="source-status-part"><span class="source-status-icon share-source-icon share-source-pdf" title="PDF 예산서 파일" aria-label="PDF 예산서"><svg class="share-file-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 2.5h13l6 6V29H8a2 2 0 0 1-2-2V4.5a2 2 0 0 1 2-2Z" fill="#FFF3F2" stroke="#D84B45" stroke-width="1.5"/><path d="M21 2.5v6h6" fill="#F4C5C2" stroke="#D84B45" stroke-width="1.5"/><rect x="2" y="16" width="26" height="11" rx="2.6" fill="#D43D37"/><text x="15" y="23.7" fill="white" font-family="NanumSquare,sans-serif" font-weight="800" font-size="8.3" text-anchor="middle">PDF</text></svg></span><span class="viewer-source-field"><label for="dash-budget-snapshot-select">예산서 기준</label><select id="dash-budget-snapshot-select" class="viewer-source-select" aria-label="예산서 기준 (현재 불러온 자료만 표시)" title="현재 불러온 예산서 자료"><option value="current" data-snapshot-budget>2026년 제3회 추경 · 성립전 4차</option></select></span></div>
+ <div class="source-status-divider"></div>
+ <div class="source-status-part"><span class="source-status-icon share-source-icon share-source-xls" title="엑셀 집행현황 파일" aria-label="엑셀 집행현황"><svg class="share-file-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="20" height="27" rx="2.5" fill="#EAF8EF" stroke="#268452" stroke-width="1.5"/><path d="M13.5 10h12M13.5 15h12M13.5 20h12M19.5 7v17" stroke="#93CFA9" stroke-width="1"/><rect x="2" y="8" width="17" height="18" rx="2.5" fill="#187F4D"/><text x="10.4" y="20.9" fill="white" font-family="NanumSquare,sans-serif" font-weight="800" font-size="13" text-anchor="middle">X</text></svg></span><span class="viewer-source-field"><label for="report-date">집행현황 기준일</label><span class="date-wrap"><input id="report-date" class="funding-source-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD" autocomplete="off" aria-label="집행현황 기준일 직접 입력 (연도-월-일)" title="날짜를 직접 입력하거나 오른쪽 달력에서 선택하세요"><span class="date-calendar-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span><input id="report-date-calendar" class="date-native" type="date" tabindex="0" aria-label="집행현황 기준일 달력에서 선택" title="집행현황 기준일 달력 열기"></span></span></div>
+ <span class="source-status-note">고정 자료 · 자동 갱신 아님</span>
+</div>
+  <section id="shared-budget-view" class="shared-budget-view" aria-label="공동 예산 현황" hidden>
+  <div class="shared-budget-header">
+    <h1>공동 예산 현황</h1>
+    <span id="shared-budget-count" class="shared-budget-count" aria-live="polite"></span>
+  </div>
+  <div id="shared-budget-content" aria-live="polite"></div>
+</section>
+<section class="review-quick" id="review-quick" aria-label="미확인 지출 빠른 처리">
+   <div class="review-quick-head"><div><h2 class="review-quick-title" id="review-quick-title">미확인 지출</h2><p class="review-quick-description" id="review-quick-description">아직 내 예산에 연결하지 않은 지출만 확인하세요.</p></div><button class="review-quick-open" id="review-quick-open" type="button">전체 보기</button></div>
+   <div class="rq-batch-toolbar" id="rq-batch-toolbar" hidden>
+     <label class="rq-check-all"><input type="checkbox" id="rq-select-all" aria-label="미확인 지출 전체 선택"> 전체 선택</label>
+     <span class="rq-selected-count" id="rq-selected-count">0건 선택</span>
+     <div class="rq-batch-buttons"><button type="button" class="rq-batch-link" id="rq-batch-link" disabled>✓ 선택 연결</button><button type="button" class="rq-batch-ignore" id="rq-batch-ignore" disabled>× 선택 무시</button></div>
+     <small>연결은 같은 통계목에 담은 내 예산으로 자동 처리됩니다.</small>
+   </div>
+   <div class="review-quick-items" id="review-quick-items"></div>
+   <button type="button" id="review-quick-expand" class="review-quick-expand" aria-label="확인할 지출 목록 펼치기" aria-controls="review-quick-items" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg><span>펼치기</span></button>
+   <div class="review-quick-done" id="review-quick-done" hidden></div>
+ <div id="execution-panel" aria-label="내 예산보기의 집행내역 연결">
+  <div class="nav-ex-return"><button type="button" id="nav-back-to-budget"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>내 예산보기로 돌아가기</button></div>
+  <div class="ex-counters" role="group" aria-label="지출 처리 상태 선택">
+   <button type="button" id="ex-tab-review" class="ex-counter active" aria-pressed="true"><span>미확인 지출</span><b id="ex-review-count">—</b></button>
+   <span id="ex-missing-count" hidden></span>
+   <button type="button" id="ex-tab-processed" class="ex-counter" aria-pressed="false"><span>확인 완료 지출</span><b id="ex-ignored-count">—</b></button>
+  </div>
+  <div id="ex-match-note" hidden></div>
+  <div class="ex-actions">
+   <select id="ex-budget-filter" aria-label="내 관리 예산 과목 선택"><option value="">내 예산 전체</option></select>
+   <select id="ex-state-filter" aria-label="지출 상태 내부 필터" hidden><option value="all" selected>전체</option></select>
+   <input id="ex-search" placeholder="지출 적요 · 사업명 검색" aria-label="지출 적요 검색"/>
+  </div>
+  <div class="ex-batch-toolbar" id="ex-batch-toolbar" hidden>
+   <label class="rq-check-all"><input type="checkbox" id="ex-select-all" aria-label="이 페이지의 미확인 지출 전체 선택"> 전체 선택</label>
+   <span id="ex-selected-count" class="rq-selected-count">0건 선택</span>
+   <div class="rq-batch-buttons"><button id="ex-batch-link" type="button" class="rq-batch-link" disabled>✓ 선택 연결</button><button id="ex-batch-ignore" type="button" class="rq-batch-ignore" disabled>× 선택 무시</button></div>
+  </div>
+  <div id="ex-records" class="ex-records" aria-live="polite"><div class="ex-empty">내 예산과 관련된 미확인 지출이 표시됩니다.</div></div>
+  <div class="ex-pages" role="navigation" aria-label="지출 목록 페이지 이동">
+ <div class="ex-pages-left" aria-hidden="true"></div>
+ <div class="ex-pages-nav docnav">
+  <button type="button" class="navbtn" id="ex-first" title="첫 페이지" aria-label="첫 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6 4 12l6 6M19 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="navbtn" id="ex-prev" title="이전 페이지" aria-label="이전 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+  <input type="number" min="1" value="1" class="pagenum" id="ex-page-input" aria-label="지출 목록 페이지 번호">
+  <span class="pagecount" id="ex-page-total">/ 1쪽</span>
+  <button type="button" class="navbtn" id="ex-next" title="다음 페이지" aria-label="다음 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button type="button" class="navbtn" id="ex-last" title="마지막 페이지" aria-label="마지막 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6 6 6-6 6m9-12 6 6-6 6"/></svg></button>
+ </div>
+ <span class="ex-page-count" id="ex-page-label">0건</span>
+</div>
+ </div>
+
+  </section>
+  <section id="stalled-expense-card" class="stalled-expense-card" aria-label="지출 진행 점검">
+   <div class="stalled-head">
+    <div><h2 class="stalled-title">지출 진행 점검 <strong id="stalled-count">—</strong></h2><p class="stalled-help" id="stalled-help" hidden></p></div>
+    <label class="stalled-filter">점검 기준 <select id="stalled-days" aria-label="지출 점검 경과일 기준"><option value="7">7일</option><option value="14">14일</option><option value="30">30일</option><option value="60">60일</option></select></label>
+   </div>
+   <div id="stalled-items" class="stalled-items" aria-live="polite"></div>
+   <button type="button" id="stalled-expand" class="stalled-expand" aria-expanded="false" hidden>전체 보기</button>
+   <p class="stalled-foot" id="stalled-foot">내부 관리용 점검 알림이며 법정 처리기한이나 실제 지급 지연 판정이 아닙니다.</p>
+  </section>
+  <div class="simple-overview" id="simple-overview">
+  <div class="simple-metrics" aria-label="나의 예산 핵심 지표">
+    <article class="simple-metric"><div class="simple-label">내예산</div><div class="simple-value" id="simple-total">—</div><div class="simple-caption">내 예산함에 담은 관리 금액</div></article>
+    <article class="simple-metric funding-metric"><div class="simple-label">법정부담률</div><div class="funding-content"><div id="funding-pie" class="funding-pie" role="img" aria-label="내 예산의 국비·시비·군비 재원 비율"><span class="funding-hole" aria-hidden="true"></span></div><div class="funding-legend" id="funding-legend"><span>재원 확인 중</span></div></div></article>
+    <article class="simple-metric rate-metric"><div class="simple-label">집행률 <span id="simple-rate-mark" class="simple-rate-mark" hidden>일부 확인</span></div><div class="simple-value" id="simple-rate">—</div><div class="simple-thinbar" aria-hidden="true"><span id="simple-bar"></span></div><div class="simple-caption" id="simple-rate-caption" hidden></div></article>
+    <article class="simple-metric"><div class="simple-label">남은예산</div><div class="simple-value" id="simple-balance">—</div><div class="simple-caption" id="simple-balance-caption">내 관리 예산 기준 참고 잔액</div></article>
+  </div>
+  <section class="simple-project-panel" aria-label="내 예산별 현황">
+    <div class="simple-project-heading"><div><h2>내 예산별 현황</h2></div><button class="simple-budget-gear" id="simple-budget-gear" type="button" title="예산 해제 모드 켜기/끄기" aria-label="예산 해제 모드 켜기/끄기" aria-controls="simple-projects" aria-expanded="false" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10.6 2.6h2.8l.55 2.05 1.6.65 1.88-1.03 2.0 2.0-1.03 1.88.65 1.6 2.05.55v2.8l-2.05.55-.65 1.6 1.03 1.88-2.0 2.0-1.88-1.03-1.6.65-.55 2.05h-2.8l-.55-2.05-1.6-.65-1.88 1.03-2-2 1.03-1.88-.65-1.6-2.05-.55v-2.8l2.05-.55.65-1.6L4.6 6.27l2-2 1.88 1.03 1.6-.65z"/><circle cx="12" cy="12" r="3.4"/></svg></button></div>
+    <div id="simple-projects" class="simple-projects"></div>
+  </section>
+  <p class="simple-legal-note">집행률·잔액은 <strong>확인 지급액과 미확인 품의액을 합산한 지출액</strong>을 이용한 참고값입니다. 공식 집행액과 다르거나 담당자별 연결 확인이 필요할 수 있어요.</p>
+</div>
+
+ <div class="dash-hero">
+  <div class="dash-hero-main"><div class="eyeline">▣ <span id="dash-hero-owner">나</span>의 관리 예산 총액</div><div id="dash-main-total" class="huge">0천원</div><div class="unit-tail" id="dash-total-caption">2026년 · 확정하여 담은 예산 기준</div><div class="hero-actions"><button class="dash-light-btn" id="dash-go-picker" type="button">＋ 예산 선택·변경</button><button class="dash-ghost-btn" id="dash-open-wallet" type="button">내 예산함 열기</button></div></div>
+  <div class="dash-rate-card"><div class="dash-ring" id="dash-rate-ring"><div class="dash-ring-center"><strong id="dash-rate-num">—</strong><span>집행률</span></div></div><div class="dash-rate-copy"><b id="dash-rate-status">집행자료 미연결</b><p id="dash-rate-description">집행자료를 입력하면<br>집행률이 자동 계산됩니다.</p></div></div>
+ </div>
+ <div class="dash-metrics">
+  <div class="dash-metric"><div class="metatop"><span>집행액 (입력 기준)</span><span class="metric-icon">↗</span></div><strong id="dash-paid">—</strong><small id="dash-paid-foot">확인된 집행자료 없음</small></div>
+  <div class="dash-metric"><div class="metatop"><span>잔여 관리 예산</span><span class="metric-icon">◷</span></div><strong id="dash-left">—</strong><small id="dash-left-foot">집행자료 연결 후 계산</small></div>
+  <div class="dash-metric"><div class="metatop"><span>담당 관리 항목</span><span class="metric-icon">▤</span></div><strong id="dash-item-count">0건</strong><small id="dash-count-foot">내 예산함에 담은 항목</small></div>
+ </div>
+ <div class="dash-section"><div class="dash-section-head"><div><h2 class="dash-section-title">내 예산별 현황</h2><p class="dash-section-sub">세부사업별로 보고, 같은 통계목은 합산합니다.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="dash-open-spend" type="button" class="dash-outline-btn">＋ 집행내역 기록</button></div></div><div class="dash-rows" id="dash-budget-rows"></div><div id="dash-ledger" class="dash-mini-ledger" hidden></div></div>
+ <div class="dash-section"><div class="dash-section-head"><div><h2 class="dash-section-title">우리 팀 예산함</h2><p class="dash-section-sub">담당자별 관리 예산을 봅니다.</p></div><button id="dash-profiles" type="button" class="dash-outline-btn">프로필 전환</button></div><div class="dash-people" id="dash-team-people"></div></div>
+ 
+
+<div class="simple-modal" id="simple-modal" hidden role="dialog" aria-modal="true" aria-labelledby="simple-modal-title">
+  <div class="simple-backdrop" data-simple-close></div>
+  <div class="simple-dialog" role="document">
+    <div class="simple-dialog-head"><div><div class="simple-eyebrow" id="simple-modal-eyebrow">세부사업 예산현황</div><h2 id="simple-modal-title">사업명</h2></div><button type="button" class="simple-close" id="simple-close" aria-label="닫기">×</button></div>
+    <div id="simple-modal-body"></div>
+    <div class="simple-dialog-actions"><button type="button" id="simple-execution-from-modal">집행내역 연결하기</button><button type="button" id="simple-dismiss">닫기</button></div>
+  </div>
+</div>
+<section id="current-history-comparison" class="hist-in-current"><div class="hist-project-heading"><div><h3>최근 3개년 예산·집행 추이</h3><p>부서 전체 기준 · 2026년은 현재 집행자료 기준일 반영</p></div><select id="hist-current-project" aria-label="사업별 3개년 비교"><option value="">부서 전체</option></select></div><div id="hist-current-bars" class="hist-compare"></div></section>
+<p class="dash-footnote">※ 관리용 참고 화면입니다. 공식 예산·공식 회계잔액 판단 전에는 원자료를 함께 확인하세요.</p>
+</section>
+<div class="bulkbar" id="bulkbar"><div><p id="bulk-status">형광펜으로 담을 예산을 표시해보세요.</p><small id="bulk-substatus">하위 항목까지 한 번에 선택됩니다</small></div><div class="bulkactions"><button class="primarybtn smallbtn" id="open-bulk" type="button" disabled>담기</button><button class="outlinebtn smallbtn" id="clear-draft" type="button">비우기</button></div></div><div class="team-demo-bar" hidden><div><strong>팀 예산함 · 담당자별 선택</strong><p>담당자 전환 → 예산 선택 → 일괄 담기 순서로 사용합니다. 자세한 설명은 사용요령에서 확인하세요.</p></div><div id="team-legend" class="team-legend"></div></div>
+<div class="source-status" aria-label="현재 적용된 자료 기준">
+ <div class="source-status-part"><span class="source-status-icon share-source-icon share-source-pdf" title="PDF 예산서 파일" aria-label="PDF 예산서"><svg class="share-file-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 2.5h13l6 6V29H8a2 2 0 0 1-2-2V4.5a2 2 0 0 1 2-2Z" fill="#FFF3F2" stroke="#D84B45" stroke-width="1.5"/><path d="M21 2.5v6h6" fill="#F4C5C2" stroke="#D84B45" stroke-width="1.5"/><rect x="2" y="16" width="26" height="11" rx="2.6" fill="#D43D37"/><text x="15" y="23.7" fill="white" font-family="NanumSquare,sans-serif" font-weight="800" font-size="8.3" text-anchor="middle">PDF</text></svg></span><span class="viewer-source-field"><label for="budget-snapshot-select">예산서 기준</label><select id="budget-snapshot-select" class="viewer-source-select" aria-label="예산서 기준 (현재 불러온 자료만 표시)" title="현재 불러온 예산서 자료"><option value="current">2026년 제3회 추경 · 성립전 4차</option></select></span></div>
+ <div class="source-status-divider"></div>
+ <div class="source-status-part"><span class="source-status-icon share-source-icon share-source-xls" title="엑셀 집행현황 파일" aria-label="엑셀 집행현황"><svg class="share-file-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="20" height="27" rx="2.5" fill="#EAF8EF" stroke="#268452" stroke-width="1.5"/><path d="M13.5 10h12M13.5 15h12M13.5 20h12M19.5 7v17" stroke="#93CFA9" stroke-width="1"/><rect x="2" y="8" width="17" height="18" rx="2.5" fill="#187F4D"/><text x="10.4" y="20.9" fill="white" font-family="NanumSquare,sans-serif" font-weight="800" font-size="13" text-anchor="middle">X</text></svg></span><span class="viewer-source-field"><label for="execution-snapshot-select">집행현황 기준</label><select id="execution-snapshot-select" class="viewer-source-select" aria-label="집행현황 기준 (현재 불러온 자료만 표시)" title="현재 불러온 집행현황 자료"><option value="current">—</option></select></span></div>
+ <span class="source-status-note">고정 자료 · 자동 갱신 아님</span>
+</div>
+<div class="viewer-shell"><div class="document-area"><div class="doccontrols viewer-page-controls"><div class="docnav"><button id="pagefirst" class="navbtn" title="첫 페이지" aria-label="첫 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6 4 12l6 6M19 6l-6 6 6 6"/></svg></button><button id="prevbtn" class="navbtn" title="이전 페이지" aria-label="이전 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><input type="number" min="1" max="50" id="currentpage" class="pagenum" value="1" aria-label="페이지 번호"><span class="pagecount">/ 50쪽</span><button id="nextbtn" class="navbtn" title="다음 페이지" aria-label="다음 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button id="pagelast" class="navbtn" title="마지막 페이지" aria-label="마지막 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6 6 6-6 6m9-12 6 6-6 6"/></svg></button></div><div class="find find-inline-find" role="search" aria-label="예산서 전체 50쪽 검색">
+  <input type="search" id="find-input" placeholder="예산서 검색" autocomplete="off" spellcheck="false" aria-label="예산서 전체 검색어">
+  <button type="button" id="find-submit" aria-label="검색 또는 다음 결과 찾기" title="검색 / 다음 결과">검색</button>
+  <button type="button" id="find-prev" aria-label="이전 검색 결과" hidden disabled>‹</button>
+  <button type="button" id="find-next" aria-label="다음 검색 결과" hidden disabled>›</button>
+  <span id="find-status" role="status" aria-live="polite">50쪽 전체 검색</span>
+</div><span id="pagepicked" hidden>이 페이지 형광펜 0곳</span></div>
+<div id="paper" class="paper" aria-label="원본 예산서 페이지"></div>
+<div hidden aria-hidden="true"><span id="pagefoot">1</span><span id="selectedcount">0</span></div>
+<div class="doccontrols viewer-page-controls viewer-page-controls-bottom" aria-label="하단 페이지 이동"><div class="docnav"><button type="button" id="pagefirst-bottom" class="navbtn" title="첫 페이지" aria-label="첫 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6 4 12l6 6M19 6l-6 6 6 6"/></svg></button><button type="button" id="prevbtn-bottom" class="navbtn" title="이전 페이지" aria-label="이전 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><input type="number" min="1" max="50" id="currentpage-bottom" class="pagenum" value="1" aria-label="하단 페이지 번호"><span class="pagecount">/ 50쪽</span><button type="button" id="nextbtn-bottom" class="navbtn" title="다음 페이지" aria-label="다음 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" id="pagelast-bottom" class="navbtn" title="마지막 페이지" aria-label="마지막 페이지"><svg class="find-nav-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6 6 6-6 6m9-12 6 6-6 6"/></svg></button></div><div class="find find-inline-find find-bottom-find" role="search" aria-label="하단 예산서 전체 50쪽 검색">
+  <input type="search" id="find-input-bottom" placeholder="예산서 검색" autocomplete="off" spellcheck="false" aria-label="하단 예산서 전체 검색어">
+  <button type="button" id="find-submit-bottom" aria-label="검색 또는 다음 결과 찾기" title="검색 / 다음 결과">검색</button>
+</div></div></div>
+<aside class="amount-sidebar" aria-label="내 예산 선택 금액 현황">
+  <div class="amount-card">
+    <select id="amount-unit" hidden aria-hidden="true" tabindex="-1"><option value="천원">천원</option><option value="백만원">백만원</option></select>
+    <div class="amount-card-head"><span>선택 합계</span></div>
+    <strong id="selected-total" class="amount-main" aria-live="polite">0원</strong>
+    <div id="selected-total-exact" class="amount-exact">0원</div>
+    <span id="selected-item-count" hidden></span>
+    <div class="amount-divider"></div>
+    <div class="amount-card-head confirmed"><span>내 예산 합계</span></div>
+    <strong id="confirmed-total" class="confirmed-amount">0원</strong>
+    <div id="confirmed-total-exact" class="amount-exact">0원</div>
+    <div id="confirmed-item-count" class="amount-meta">나의 관리 항목 0건</div>
+    
+    <p id="selected-cap-notice" class="amount-cap-note" hidden>동일 통계목에서 고른 산출내역 합계가 미배분액을 넘으면, 미배분액까지만 잠정 표시합니다. 확정 전 각 항목의 금액을 확인하세요.</p>
+  </div>
+</aside></div>
+</main></div>
+<aside class="editor" id="editor" role="dialog" aria-label="선택한 예산 상세"><div class="editor-head"><span id="editor-overline" class="overline">형광펜으로 선택</span><button id="editor-close" class="closex" aria-label="닫기">×</button></div><h2 id="editor-title"></h2><div id="editor-crumb" class="crumbmini"></div><div class="emphasis"><small id="editor-caption">표시 금액</small><strong id="editor-showamount"></strong></div><div class="budgetstats"><div><small>통계목 원본 금액</small><b id="editor-total"></b></div><div><small>현재 미배분액</small><b id="editor-remain"></b></div></div>
+<div class="formfield"><label for="entry-owner">담당자</label><select id="entry-owner"></select></div><div class="formfield"><label for="entry-label">내 예산함에 표시할 이름</label><input id="entry-label" maxlength="140"></div><div class="formfield"><label for="entry-amount">내가 관리할 금액 (원)</label><input type="number" id="entry-amount" min="1" step="1"><div class="buttonsrow"><button id="entry-all" type="button">미배분 전액</button><button id="entry-half" type="button">미배분 50%</button></div></div><div class="warn" id="editor-note"></div><button class="primarybtn" id="entry-submit">형광펜 표시하고 내 예산에 담기</button></aside>
+<div id="veil" class="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="내 예산함"><div class="drawerheader"><div><span class="overline">팀 공유 예산 관리</span><h2>담당자별 예산함</h2></div><button class="closex" id="drawer-close" aria-label="예산함 닫기">×</button></div><div class="drawerbody"><div class="ownerline"><select id="drawer-owner" aria-label="현재 담당자"></select><button id="add-owner" class="smallbtn">+ 담당자 추가</button></div><div class="drawersummary"><small>내가 관리하는 예산 합계</small><strong id="drawer-summary">0원</strong><p id="drawer-info">0개 관리 항목</p></div><div id="drawer-list"></div></div><div class="drawerfooter"><button id="export-csv" class="outlinebtn">↓ 엑셀용 CSV</button><button id="export-json" class="outlinebtn">↓ 백업</button><button id="import-json" class="outlinebtn">↑ 복원</button><input id="file-restore" type="file" accept="application/json,.json" hidden></div></aside>
+<div class="dialog" id="dialog" role="dialog" aria-label="예산 관리 변경"><div class="editor-head"><h2 id="dialog-title">관리 변경</h2><button id="dialog-close" class="closex">×</button></div><div id="dialog-content"></div><div id="dialog-fail" class="failmsg"></div><div class="dialogactions"><button id="dialog-cancel" class="outlinebtn">취소</button><button id="dialog-ok" class="primarybtn">확인</button></div></div><div class="bulkmodal" id="bulkmodal" role="dialog" aria-label="선택한 예산 일괄 등록" aria-modal="true"><div class="bulkhead"><div class="editor-head"><div><h2>선택한 예산을 내 예산함에 담기</h2><p>상위·하위 선택이 겹쳐도 통계목별로 한 번만 계산해요. 금액을 검토·조정한 후 확정하세요.</p></div><button class="closex" id="bulk-close" aria-label="닫기">×</button></div></div><div class="bulkbody"><div class="bulkfield"><label for="bulk-owner">담당자</label><select id="bulk-owner"></select><span class="tag" id="bulk-count">0개 항목</span></div><div class="bulklist" id="bulk-list"></div><div class="bulkwarning" style="margin-top:12px">확정 등록하면 담당자 관리 금액은 잠깁니다. 같은 통계목의 남은 금액은 다른 담당자가 나누어 담을 수 있어요. 산출내역에 본예산·추경 전후 금액이 혼재할 수 있습니다. 제안 금액은 반드시 확인하세요. 이 앱의 분할·배분은 공식 예산 배정·집행과 관계없습니다.</div></div><div class="bulkfooter"><div class="bulkerror" id="bulk-error"></div><div class="bulksum"><span id="bulk-valid-count">0개 항목</span><strong id="bulk-sum">0원</strong></div><div class="bulkfootbuttons"><button class="outlinebtn" id="bulk-cancel">취소</button><button class="primarybtn" id="bulk-confirm">확인 후 일괄 담기</button></div></div></div><div class="guide-modal" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+  <div class="guide-panel">
+    <div class="guide-head">
+      <div>
+        <div class="guide-steps"><span class="guide-step-pill">빠른 시작</span><span class="guide-step-pill">3D 캐릭터 가이드</span></div>
+        <h2 id="guide-title">처음 보는 사람도 바로 쓰는 사용요령</h2>
+        <p>화면의 글은 짧게, 자세한 설명은 팝업에서 단계별로 보여줍니다.</p>
+        <div class="guide-progress" aria-hidden="true"><span id="guide-progress-bar"></span></div>
+      </div>
+      <button type="button" class="guide-close" id="guide-close" aria-label="사용요령 닫기">×</button>
+    </div>
+    <div class="guide-body">
+      <div>
+        <section class="guide-slide active" data-guide-slide="0">
+          <div class="guide-kicker">WELCOME</div>
+          <h3>예산 선택부터 지출 연결까지, <br>딱 4단계만 기억하세요.</h3>
+          <p>복잡한 설명은 줄이고, 처음 쓰는 사람에게 꼭 필요한 흐름만 보여줍니다. 아래 동물 친구들이 순서대로 안내해 줄게요.</p>
+          <ul class="guide-list">
+            <li><span class="guide-num">1</span><div><b>예산 고르기</b><span>예산서에서 세부사업이나 통계목을 눌러 형광펜으로 표시합니다.</span></div></li>
+            <li><span class="guide-num">2</span><div><b>내 예산함에 담기</b><span>선택한 항목의 금액을 확인하고 한꺼번에 담습니다.</span></div></li>
+            <li><span class="guide-num">3</span><div><b>미확인 지출 처리</b><span>내 지출은 연결하고, 아니면 무시해 집행현황을 정리합니다.</span></div></li>
+            <li><span class="guide-num">4</span><div><b>상세 보기</b><span>내 예산별 현황에서 통계목을 눌러 월별·건별 집행내역을 확인합니다.</span></div></li>
+          </ul>
+        </section>
+        <section class="guide-slide" data-guide-slide="1">
+          <div class="guide-kicker">STEP 1 · 예산 담기</div>
+          <h3>먼저 예산서에서 <br>내가 관리할 항목을 담아요.</h3>
+          <p>항상 모든 행을 읽을 필요는 없습니다. 세부사업을 누르면 하위 항목까지 한 번에 선택되므로, 필요한 항목만 표시한 뒤 내 예산함에 담으면 됩니다.</p>
+          <ul class="guide-list">
+            <li><span class="guide-num">1</span><div><b>세부사업 또는 통계목 클릭</b><span>노란색은 아직 담기 전인 선택 상태입니다.</span></div></li>
+            <li><span class="guide-num">2</span><div><b>선택한 예산 한꺼번에 담기</b><span>금액을 검토하고 담당자를 확인한 뒤 확정합니다.</span></div></li>
+            <li><span class="guide-num">3</span><div><b>예산함 확인</b><span>오른쪽 카드와 상단 예산함 버튼에서 바로 확인할 수 있습니다.</span></div></li>
+          </ul>
+        </section>
+        <section class="guide-slide" data-guide-slide="2">
+          <div class="guide-kicker">STEP 2 · 지출 정리</div>
+          <h3>화면을 열면 <br>미확인 지출부터 처리하세요.</h3>
+          <p>자동 반영된 건은 숨겨 두고, 아직 판단이 필요한 지출만 보여줍니다. 이렇게 해야 예산별 집행현황이 빨리 정리됩니다.</p>
+          <ul class="guide-list">
+            <li><span class="guide-num">A</span><div><b>내 지출이면 연결</b><span>어느 통계목에 반영할지 선택하면 집행액에 합산됩니다.</span></div></li>
+            <li><span class="guide-num">B</span><div><b>내 지출이 아니면 무시</b><span>내 목록에서만 숨겨지고, 필요하면 나중에 복구할 수 있습니다.</span></div></li>
+            <li><span class="guide-num">C</span><div><b>남은 건수 확인</b><span>미확인 건이 0건이면 현재 화면의 예산 현황을 더 신뢰할 수 있습니다.</span></div></li>
+          </ul>
+        </section>
+        <section class="guide-slide" data-guide-slide="3">
+          <div class="guide-kicker">STEP 3 · 기준일과 상세 조회</div>
+          <h3>제출 자료가 필요하면 <br>기준일로 맞춰 조회하세요.</h3>
+          <p>예: 9월 30일 기준 집행내역 제출이 필요하다면, 기준일을 설정해 그날까지의 누적 집행액만 표시할 수 있습니다.</p>
+          <ul class="guide-list">
+            <li><span class="guide-num">1</span><div><b>기준일 선택</b><span>전체 화면과 통계목 상세 모두 같은 기준으로 계산됩니다.</span></div></li>
+            <li><span class="guide-num">2</span><div><b>통계목 다시 클릭</b><span>언제 얼마가 쓰였는지, 잔액과 집행률이 얼마인지 볼 수 있습니다.</span></div></li>
+            <li><span class="guide-num">3</span><div><b>월별 지출현황 확인</b><span>막대를 눌러 해당 월의 건별 내역만 따로 볼 수 있습니다.</span></div></li>
+          </ul>
+        </section>
+      </div>
+      <aside class="guide-side" aria-label="안내 캐릭터">
+        <div>
+          <div class="guide-mascot-row">
+            <div><div class="guide-mascot" style="--grad1:#fff3d9;--grad2:#ffd389"><div class="guide-mascot-face"><i></i></div><span class="guide-mascot-emoji">🐻</span></div><div class="guide-mascot-label">꾸러미 곰</div></div>
+            <div><div class="guide-mascot" style="--grad1:#ffe7dd;--grad2:#ffbf9f"><div class="guide-mascot-face"><i></i></div><span class="guide-mascot-emoji">🦊</span></div><div class="guide-mascot-label">안내 여우</div></div>
+            <div><div class="guide-mascot" style="--grad1:#e5f3ff;--grad2:#b9daff"><div class="guide-mascot-face"><i></i></div><span class="guide-mascot-emoji">🐧</span></div><div class="guide-mascot-label">도우미 펭귄</div></div>
+          </div>
+          <div class="guide-speech" id="guide-speech"><b>꾸러미 곰:</b> 지금은 화면의 글을 다 읽지 않아도 괜찮아요. 필요한 설명은 여기서 짧게 알려드릴게요.</div>
+          <div class="guide-mini-cards">
+            <div class="guide-mini-card"><strong>화면에서 줄인 문구</strong><span>긴 설명은 팝업으로 이동하고, 본문은 핵심 단어만 남겼습니다.</span></div>
+            <div class="guide-mini-card"><strong>언제든 다시 보기</strong><span>상단 <b>사용요령</b> 버튼이나 오른쪽 아래 파란 버튼으로 다시 열 수 있습니다.</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="guide-foot">
+      <label class="guide-check"><input type="checkbox" id="guide-hide-auto"> 다음부터 자동으로 열지 않기</label>
+      <div class="guide-dots" id="guide-dots" aria-label="가이드 단계"><span class="guide-dot active"></span><span class="guide-dot"></span><span class="guide-dot"></span><span class="guide-dot"></span></div>
+      <div class="guide-actions">
+        <button type="button" class="outlinebtn" id="guide-prev">이전</button>
+        <button type="button" class="outlinebtn" id="guide-skip">건너뛰기</button>
+        <button type="button" class="primarybtn" id="guide-next">다음</button>
+      </div>
+    </div>
+  </div>
+</div>
+<button type="button" id="guide-fab" class="guide-fab" aria-label="사용요령 열기"><span class="bubble">❔</span>사용요령</button>
+<div id="ex-modal" class="ex-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ex-title">
+ <section class="ex-panel">
+  <header class="ex-header"><div><span class="ex-kicker">EXPENSE DATA · 2026</span><h2 id="ex-title">집행자료 업데이트</h2><p>엑셀을 올려 새 지출만 더하고 기존 처리 내역은 유지합니다.</p></div><button type="button" id="ex-close" class="ex-close" aria-label="자료 업데이트 닫기">×</button></header>
+  <div class="ex-content">
+   <div class="ex-source-state"><div><span>현재 자료 기준일</span><strong id="ex-current-date">—</strong></div><div><span>보관 중인 지출</span><strong id="ex-current-count">1,365건</strong></div><button type="button" id="ex-backup" class="ex-soft">원본·연결 백업</button><button type="button" id="ex-undo" class="ex-soft" disabled>직전 업데이트 취소</button></div>
+   <section class="ex-card"><div class="ex-section-top"><div><span class="ex-step-num">1</span><strong>새 엑셀 업로드</strong></div><button type="button" id="ex-guide-toggle" class="ex-info">ⓘ 추출요령</button></div>
+    <div id="ex-guide" class="ex-guide" hidden><b>행정시스템 엑셀 추출요령</b><p>되도록 회계연도 전체를 조회해 .xlsx로 저장해 주세요. 기본 조회 기간이 최근 1주일이라면 날짜를 1월 1일부터 최신 날짜까지 늘리는 것이 가장 안전합니다. 일주일 범위 파일도 반영되지만, 파일에 없는 기간은 자동으로 채워지지 않습니다.</p><p>가능하면 <b>결의번호, 세부사업명, 통계목, 결의일자, 적요, 결의금액, 지급확인 여부</b>를 포함해 주세요. 지출번호가 없거나 열 순서가 달라도 아래에서 직접 열을 지정할 수 있습니다. 단, 동일 거래를 확정할 수 없는 건은 자동 반영하지 않습니다.</p></div>
+    <label for="ex-file" class="ex-upload"><span aria-hidden="true">↥</span><strong>엑셀 또는 CSV 파일 선택</strong><small>.xlsx · .csv · .tsv (18MB 이하)</small><input type="file" id="ex-file" accept=".xlsx,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/tab-separated-values"/></label>
+    <div id="ex-alert" role="status" aria-live="polite" class="ex-alert" hidden></div>
+   </section>
+   <section id="ex-preview" class="ex-card" hidden><div class="ex-section-top"><div><span class="ex-step-num">2</span><strong>열 연결 확인</strong></div><span class="ex-hint">* 필수</span></div>
+    <div class="ex-pickers"><label>시트 선택<select id="ex-sheet"></select></label><label>제목 행<select id="ex-header"></select></label></div>
+    <div id="ex-map-fields" class="ex-fields"></div>
+    <div id="ex-preview-meta" class="ex-minor"></div><div id="ex-raw-preview" class="ex-table-wrap"></div>
+    <div class="ex-action-row"><button type="button" id="ex-compare" class="ex-primary">최신 자료와 비교하기</button></div>
+   </section>
+   <section id="ex-result" class="ex-card" hidden><div class="ex-section-top"><div><span class="ex-step-num">3</span><strong>비교 결과 검토</strong></div></div>
+    <div id="ex-summary" class="ex-kpis"></div><p id="ex-result-notes" class="ex-result-notes"></p>
+    <details id="ex-issue-details" class="ex-issues" hidden><summary>반영 제외·재확인할 거래 보기</summary><pre id="ex-issue-list"></pre></details>
+    <label class="ex-date-label">자료 기준일<input id="ex-asof" type="date" required/></label>
+    <p id="ex-file-range" class="ex-minor"></p>
+    <p class="ex-precaution">ⓘ 기존 파일에 있던 거래는 새 엑셀에 없더라도 삭제하지 않습니다. 결의금액이 바뀐 거래는 예산 연결 금액을 재확인해 주세요.</p>
+    <div class="ex-action-row"><button type="button" id="ex-commit" class="ex-primary" disabled>확인 후 집행자료 반영</button></div>
+   </section>
+   <p class="ex-footer-note">모든 작업은 이 브라우저에서 처리됩니다. 다른 기기와 자동 동기화되지 않습니다. 공식 집행액·잔액은 원자료와 확인해 주세요.</p>
+  </div>
+ </section>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<div id="admin-access-dialog" class="admin-access-dialog" role="alertdialog" aria-modal="true" aria-labelledby="admin-access-title" aria-describedby="admin-access-desc" hidden>
+  <div class="admin-access-card">
+    <div class="admin-access-icon" aria-hidden="true">🔒</div>
+    <h2 id="admin-access-title">자료관리자 전용 메뉴</h2>
+    <p id="admin-access-desc">집행자료 업데이트는 자료관리자만 이용할 수 있습니다.</p>
+    <div id="admin-access-owner" class="admin-access-owner"></div>
+    <div class="admin-access-actions"><button type="button" id="admin-access-dismiss" class="admin-access-dismiss">확인</button><button type="button" id="admin-access-switch" class="admin-access-switch">프로필 변경</button></div>
+  </div>
+</div>
+
+<div id="ex-assign-modal" role="dialog" aria-modal="true" aria-label="집행내역 연결 확인"><div class="ex-modal-card"><h2>집행내역을 내 예산에 연결</h2><p id="ex-modal-desc"></p><div class="ex-field"><label>내 관리 예산</label><select id="ex-modal-alloc"></select></div><div class="ex-field"><label>이 예산에 반영할 금액 (원)</label><input id="ex-modal-amount" inputmode="numeric" type="number" min="1" step="1"/></div><p>한 지출을 여러 관리 예산에 나눌 때에는, 각 담당자가 해당 건의 남은 금액만 연결할 수 있어요. 이 연결은 회계시스템의 지출을 변경하지 않습니다.</p><div class="ex-error" id="ex-modal-error"></div><div class="ex-modal-buttons"><button id="ex-modal-cancel" type="button">취소</button><button id="ex-modal-confirm" class="primary" type="button">담당자 확인 후 연결</button></div></div></div>
+<div class="plan-dialog" id="plan-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="plan-edit-title" hidden>
+ <div class="plan-dialog-inner"><div class="plan-dialog-head"><h2 id="plan-edit-title">사용계획 추가</h2><button type="button" id="plan-edit-x" aria-label="닫기">×</button></div>
+  <form id="plan-edit-form"><select id="plan-edit-alloc" hidden aria-hidden="true" tabindex="-1"></select>
+  <div class="plan-field"><label for="plan-edit-name">사용 목적(적요)</label><input id="plan-edit-name" placeholder="예: 홍보물 제작" maxlength="80" required></div>
+  <div class="plan-field"><label for="plan-edit-amount">예약할 금액</label><div class="plan-amount-wrap"><input id="plan-edit-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1,500,000" required><span class="plan-amount-unit" aria-hidden="true">원</span></div></div>
+  <div class="plan-field note-field"><label for="plan-edit-note">사용 메모 (선택)</label><div class="note-tools" role="toolbar" aria-label="사용 메모 서식"><button type="button" data-note-format="bold" title="굵게 (Ctrl+B)" aria-label="굵게"><b>B</b></button><button type="button" data-note-format="italic" title="기울임 (Ctrl+I)" aria-label="기울임"><i>I</i></button><button type="button" data-note-format="underline" title="밑줄 (Ctrl+U)" aria-label="밑줄"><u>U</u></button><button type="button" data-note-format="strikeThrough" title="취소선" aria-label="취소선"><s>S</s></button></div><div id="plan-edit-note" class="note-rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="사용 메모" data-placeholder="예: 방역약품 추가 구매 사유 및 협의할 사항"></div></div>
+  <p class="plan-dialog-p">실제 집행액은 바뀌지 않습니다. 예약 금액만큼 가용 예산에서 미리 제외합니다.</p><div class="plan-dialog-error" id="plan-edit-error" role="alert"></div>
+  <div class="plan-dialog-actions"><button type="button" id="plan-edit-cancel">취소</button><button type="submit">저장</button></div></form></div>
+</div>
+<div class="plan-dialog" id="plan-match-dialog" role="dialog" aria-modal="true" aria-labelledby="plan-match-title" hidden>
+ <div class="plan-dialog-inner"><div class="plan-dialog-head"><h2 id="plan-match-title">지출 연결</h2><button type="button" id="plan-match-x" aria-label="닫기">×</button></div>
+  <form id="plan-match-form"><p class="plan-dialog-p" id="plan-match-detail"></p><p class="plan-dialog-p" id="plan-match-note"></p>
+  <div class="plan-field" id="plan-match-entry"><label for="plan-match-amount">이번 지출 중 내 예산에 연결할 금액(원)</label><input type="number" min="1" step="1" id="plan-match-amount"></div>
+  <div class="plan-dialog-error" id="plan-match-error" role="alert"></div>
+  <div class="plan-dialog-actions"><button type="button" id="plan-match-cancel">취소</button><button type="submit" id="plan-match-yes">확인 후 연결</button></div></form></div>
+</div>
+
+
+<div id="guide-reference-overlay" hidden>
+ <section class="guide-reference-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-reference-title">
+  <div class="guide-reference-head"><div><strong id="guide-reference-title">세출예산 성질별 집행기준 전문</strong><span id="guide-reference-subtitle">첨부 [별표 2] 원문 34쪽 전체</span></div><button type="button" class="guide-reference-close" data-guide-close aria-label="상세보기 닫기">×</button></div>
+  <div class="guide-reference-actions"><div class="guide-reference-tabs"><button type="button" data-guide-mode="pdf" class="is-active" aria-pressed="true">원본 PDF</button><button type="button" data-guide-mode="text" aria-pressed="false">원문 텍스트</button><button type="button" data-guide-new-tab>새 창에서 보기 ↗</button></div><div class="guide-reference-paging"><button type="button" data-guide-page-prev aria-label="이전 쪽">◀</button><label for="guide-reference-page" class="guide-reference-count">쪽</label><input type="number" id="guide-reference-page" min="1" max="34" value="1" aria-label="원문 쪽 번호"><span class="guide-reference-count">/ 34</span><button type="button" data-guide-page-next aria-label="다음 쪽">▶</button><button type="button" data-guide-page-go>이동</button></div></div>
+  <div class="guide-reference-main"><iframe title="세출예산 성질별 분류에 따른 집행기준 원본 PDF 전체 34쪽" id="guide-reference-frame"></iframe><div id="guide-reference-text" hidden><div class="guide-reference-page"><span class="guide-reference-page-title"></span><div id="guide-reference-page-contents"></div></div></div></div>
+  <div class="guide-reference-help">첨부된 [별표 2] 원문을 그대로 보관했습니다. 이 안내는 첨부본 기준 참고자료이며, 실제 집행 전에는 적용 중인 훈령·관련 조례를 확인하세요.</div>
+ </section>
+</div>
+<script type="application/pdf" id="guide-reference-pdf"></script>
+<script src="./src/data/01-guide-reference-pdf.js"></script>
+<script type="application/json" id="guide-reference-pages"></script>
+<script src="./src/data/02-guide-reference-pages.js"></script>
+
+<script type="application/json" id="execution-data">null</script>
+<script type="application/json" id="group-data">null</script><script type="application/json" id="child-data">null</script><script type="application/json" id="historical-data">null</script>
+
+<script type="application/json" id="budget-data">null</script><script type="application/json" id="page-data">null</script><script type="application/json" id="vector-data">null</script><script type="application/json" id="funding-data">null</script><script type="application/json" id="phase-data">null</script><script type="application/json" id="fiscal-band-data">null</script><script type="application/json" id="budget-funding-data">null</script>
+<script type="application/json" id="dept-bundle-건강관리과"></script>
+<script src="./src/data/03-health-management.js"></script>
+<script type="application/json" id="dept-bundle-보건과"></script>
+<script src="./src/data/04-public-health.js"></script>
+<script type="application/json" id="dept-bundle-기획예산실"></script>
+<script src="./src/data/05-planning-budget.js"></script>
+<script type="application/json" id="dept-bundle-에너지정책과"></script>
+<script src="./src/data/06-energy-policy.js"></script>
+<script type="application/json" id="dept-bundle-지역경제과"></script>
+<script src="./src/data/07-local-economy.js"></script>
+<script id="dept-bootstrap" src="./src/js/01-department-bootstrap.js"></script>
+<script src="./src/js/02-app-core.js"></script>
+<script src="./src/js/03-jszip-3.10.1.js"></script>
+<script src="./src/js/04-execution-import-dashboard.js"></script>
+
+<script src="./src/js/05-bottom-search.js"></script>
+
+<!-- v119 — show the tutorial only when the currently selected owner has no committed allocations. -->
+<section id="intro-empty-onboarding" role="dialog" aria-modal="true" aria-label="처음 시작하는 예산 관리 3단계" hidden>
+ <div class="intro-dialog" role="document">
+  <button type="button" class="intro-close" aria-label="안내 닫기" title="닫기">×</button>
+  <div class="intro-imagebox"><img src="./src/assets/onboarding-guide.png" alt="처음이신가요? 3단계로 시작해보세요. 1. 곰이 PDF 예산서와 엑셀 집행현황을 준비합니다. 2. 여우가 세출예산사업명세서의 필요한 항목을 형광펜으로 선택합니다. 3. 펭귄이 집행현황을 확인하고 예산 사용계획을 세웁니다."></div>
+  <div class="intro-footer"><button id="intro-picker" class="intro-picker" type="button">예산 선택·변경</button></div>
+ </div>
+</section>
+<script id="intro-empty-onboarding-js" src="./src/js/06-intro-empty-onboarding.js"></script>
+
+<script id="ulju-motion-controller-v338" src="./src/js/07-motion-controller.js"></script>
+
+<script id="v355-budget-selection-layout-script" src="./src/js/08-budget-selection-layout.js"></script>
+
+</body></html>

@@ -1,0 +1,27 @@
+
+/* v3.3.50. Shared-budget title follows the navy/NanumSquare heading family. */
+#dashboard-home .shared-budget-header h1{
+ color:#15335d;
+ font-family:'NanumSquare','나눔스퀘어',sans-serif;
+ font-weight:700;
+ font-synthesis:none;
+}
+/* Every owner's spent portion shades darker to the right, like the total track. */
+#dashboard-home .shared-budget-owner-spent{
+ background:linear-gradient(90deg,var(--member-color,#397cc6) 0%,color-mix(in srgb,var(--member-color,#397cc6) 72%,#132e51) 100%);
+}
+/* Move only the icon+name pair by one profile-avatar width.
+   Preserve the status, track and amount columns in their original places. */
+@media(min-width:1141px){
+ #dashboard-home .shared-budget-row{grid-template-columns:83px 125px 9px minmax(0,1fr) 180px}
+ #dashboard-home .shared-budget-row > .shared-budget-avatar{margin-left:40px}
+}
+@media(min-width:701px) and (max-width:1140px){
+ #dashboard-home .shared-budget-row{grid-template-columns:66px 89px 8px minmax(0,1fr) 158px}
+ #dashboard-home .shared-budget-row > .shared-budget-avatar{margin-left:26px}
+}
+@media(max-width:700px){
+ /* On small screens, use a smaller shift so names and progress remain legible. */
+ #dashboard-home .shared-budget-row{grid-template-columns:42px 48px 7px minmax(0,1fr) 111px}
+ #dashboard-home .shared-budget-row > .shared-budget-avatar{margin-left:14px}
+}

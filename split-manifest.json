@@ -1,135 +1,466 @@
 {
-  "project": "울주온살림",
-  "version": "v73",
-  "source_file": "ulju_onsalim_v73_budget_selection_spacing.html",
-  "original_html_sha256": "0b3d1a3b65c414b85f13e7a8be0251f5bb61f37db84da82c1a115261966bb996",
-  "original_html_bytes": 5989310,
-  "source_template": "index.html",
-  "parts": [
+  "version": "3.3.74",
+  "originalFile": "울주온살림_v3.3.74_조회조건폰트정렬_집행률위치_바간격8px.html",
+  "originalBytes": 20273412,
+  "originalSha256": "4bd9266003a69ab5a1da3fd8551d8cf73ddc52b83b8e8ffdb071e35521b18851",
+  "indexBytes": 65446,
+  "styles": 34,
+  "scripts": 8,
+  "dataBlocks": 7,
+  "images": 2,
+  "entries": [
     {
-      "id": "css0",
       "kind": "css",
-      "marker": "__ULJU_CSS_0__",
-      "file": "src/styles/app.css",
-      "bytes": 207090,
-      "sha256": "9d1d91d37baaff1bf0d39f94e848ead09d6ae22d8ef18331465cd9e0f644447b"
+      "id": null,
+      "file": "src/css/01-base.css",
+      "originalLine": 1,
+      "originalContentBytes": 11063908,
+      "originalContentSha256": "391bdd362045a43b088525f6bf3f859eb1f23d3f1dbd796f05fec664d2c58261",
+      "fileSha256": "391bdd362045a43b088525f6bf3f859eb1f23d3f1dbd796f05fec664d2c58261"
     },
     {
-      "id": "execution-data",
+      "kind": "css",
+      "id": "intro-onboarding-css",
+      "file": "src/css/02-intro-onboarding-css.css",
+      "originalLine": 3549,
+      "originalContentBytes": 15845,
+      "originalContentSha256": "82a528c1d7593976c0f8c8ec14908deabefb2a8188a80c7281ccab5c5d670078",
+      "fileSha256": "82a528c1d7593976c0f8c8ec14908deabefb2a8188a80c7281ccab5c5d670078"
+    },
+    {
+      "kind": "css",
+      "id": "fix-rate-progress-spacing-v329",
+      "file": "src/css/03-fix-rate-progress-spacing-v329.css",
+      "originalLine": 3802,
+      "originalContentBytes": 360,
+      "originalContentSha256": "293569911ebfb4a81b16a25a2b822e92c99088ad0e1b86a1485f1a8e281f6b9d",
+      "fileSha256": "293569911ebfb4a81b16a25a2b822e92c99088ad0e1b86a1485f1a8e281f6b9d"
+    },
+    {
+      "kind": "css",
+      "id": "fix-stalled-expense-record-date-v334",
+      "file": "src/css/04-fix-stalled-expense-record-date-v334.css",
+      "originalLine": 3813,
+      "originalContentBytes": 725,
+      "originalContentSha256": "09e3ad2bed89b244d40cbab540d959dd64547f898b28fcc5475c9e81d638dbd1",
+      "fileSha256": "09e3ad2bed89b244d40cbab540d959dd64547f898b28fcc5475c9e81d638dbd1"
+    },
+    {
+      "kind": "css",
+      "id": "fix-expense-card-align-v335",
+      "file": "src/css/05-fix-expense-card-align-v335.css",
+      "originalLine": 3844,
+      "originalContentBytes": 2119,
+      "originalContentSha256": "e2d9a816dcf079eb42feee944b3dae28753b2a1694431eabe89455437012c57c",
+      "fileSha256": "e2d9a816dcf079eb42feee944b3dae28753b2a1694431eabe89455437012c57c"
+    },
+    {
+      "kind": "css",
+      "id": "fix-profile-gate-double-scroll-v336",
+      "file": "src/css/06-fix-profile-gate-double-scroll-v336.css",
+      "originalLine": 3915,
+      "originalContentBytes": 528,
+      "originalContentSha256": "59a3a591ff5c05faa6a70ebb40f84c446c282dd9e118d16fa8f88fd8ee9e8222",
+      "fileSha256": "59a3a591ff5c05faa6a70ebb40f84c446c282dd9e118d16fa8f88fd8ee9e8222"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-motion-v338",
+      "file": "src/css/07-ulju-motion-v338.css",
+      "originalLine": 3926,
+      "originalContentBytes": 2621,
+      "originalContentSha256": "bfbd62bd333af1cb46a108aedfe5a77e8e3a9e4be65b48405ad2892cdb9673bf",
+      "fileSha256": "bfbd62bd333af1cb46a108aedfe5a77e8e3a9e4be65b48405ad2892cdb9673bf"
+    },
+    {
+      "kind": "css",
+      "id": "fix-quick-match-status-center-v338",
+      "file": "src/css/08-fix-quick-match-status-center-v338.css",
+      "originalLine": 3983,
+      "originalContentBytes": 1317,
+      "originalContentSha256": "691f11e1ab233fb7bd83af3c23fbf439e29dfb270619c5bb197fb27e9346820c",
+      "fileSha256": "691f11e1ab233fb7bd83af3c23fbf439e29dfb270619c5bb197fb27e9346820c"
+    },
+    {
+      "kind": "css",
+      "id": "fix-profile-gate-actions-v339",
+      "file": "src/css/09-fix-profile-gate-actions-v339.css",
+      "originalLine": 4015,
+      "originalContentBytes": 2128,
+      "originalContentSha256": "d0ad66b51bf4c8373b5453df3dae6a86e89342019202231d4fa9ecef9d3ddbf7",
+      "fileSha256": "d0ad66b51bf4c8373b5453df3dae6a86e89342019202231d4fa9ecef9d3ddbf7"
+    },
+    {
+      "kind": "css",
+      "id": "fix-profile-gate-title-edit-v340",
+      "file": "src/css/10-fix-profile-gate-title-edit-v340.css",
+      "originalLine": 4086,
+      "originalContentBytes": 2484,
+      "originalContentSha256": "45ba14ac71262852a2ef9dba62199c9c2063221c8f68f2e31258660b5e7c7d3b",
+      "fileSha256": "45ba14ac71262852a2ef9dba62199c9c2063221c8f68f2e31258660b5e7c7d3b"
+    },
+    {
+      "kind": "css",
+      "id": "fix-profile-gate-v341",
+      "file": "src/css/11-fix-profile-gate-v341.css",
+      "originalLine": 4177,
+      "originalContentBytes": 2594,
+      "originalContentSha256": "891b0cdacaa984d54d57a02ee4609da1778f0c5a0c6d5cadfd476a56ba7cb21a",
+      "fileSha256": "891b0cdacaa984d54d57a02ee4609da1778f0c5a0c6d5cadfd476a56ba7cb21a"
+    },
+    {
+      "kind": "css",
+      "id": "fix-profile-nickname-v342",
+      "file": "src/css/12-fix-profile-nickname-v342.css",
+      "originalLine": 4268,
+      "originalContentBytes": 612,
+      "originalContentSha256": "dc2f4a625d328d000e993f93b1679d77da95178d17b2f4136a74740d9ce5ed50",
+      "fileSha256": "dc2f4a625d328d000e993f93b1679d77da95178d17b2f4136a74740d9ce5ed50"
+    },
+    {
+      "kind": "css",
+      "id": "fix-profile-picker-v343",
+      "file": "src/css/13-fix-profile-picker-v343.css",
+      "originalLine": 4289,
+      "originalContentBytes": 810,
+      "originalContentSha256": "0224ba5c69bace942154f63bd81693dd1348347474066a5245404d50c448f0a4",
+      "fileSha256": "0224ba5c69bace942154f63bd81693dd1348347474066a5245404d50c448f0a4"
+    },
+    {
+      "kind": "css",
+      "id": "fix-dashboard-v344",
+      "file": "src/css/14-fix-dashboard-v344.css",
+      "originalLine": 4314,
+      "originalContentBytes": 3204,
+      "originalContentSha256": "e9baaea929dc2708b2513813a290a3855e1918464786162d745f16d9a817e0ca",
+      "fileSha256": "e9baaea929dc2708b2513813a290a3855e1918464786162d745f16d9a817e0ca"
+    },
+    {
+      "kind": "css",
+      "id": "fix-dashboard-v345",
+      "file": "src/css/15-fix-dashboard-v345.css",
+      "originalLine": 4409,
+      "originalContentBytes": 5973,
+      "originalContentSha256": "1d1a2ee9a2d2a59aeed3cfffee101c00d5f64ce66e4a4ab2e918b990800d4f27",
+      "fileSha256": "1d1a2ee9a2d2a59aeed3cfffee101c00d5f64ce66e4a4ab2e918b990800d4f27"
+    },
+    {
+      "kind": "css",
+      "id": "fix-dashboard-v346",
+      "file": "src/css/16-fix-dashboard-v346.css",
+      "originalLine": 4601,
+      "originalContentBytes": 4031,
+      "originalContentSha256": "8fb215810010ca1985562ccae78858b6aee80496309bc4a664b0bd6635f6c407",
+      "fileSha256": "8fb215810010ca1985562ccae78858b6aee80496309bc4a664b0bd6635f6c407"
+    },
+    {
+      "kind": "css",
+      "id": "fix-dashboard-v347",
+      "file": "src/css/17-fix-dashboard-v347.css",
+      "originalLine": 4704,
+      "originalContentBytes": 1531,
+      "originalContentSha256": "a484b608427b368f727f5fe31ffef944d1ceafc61ccec2566cf330d408791ab0",
+      "fileSha256": "a484b608427b368f727f5fe31ffef944d1ceafc61ccec2566cf330d408791ab0"
+    },
+    {
+      "kind": "css",
+      "id": "fix-dashboard-v348",
+      "file": "src/css/18-fix-dashboard-v348.css",
+      "originalLine": 4740,
+      "originalContentBytes": 2092,
+      "originalContentSha256": "e29581cf0d505d869398fe50fa56e8393dee046e7c4b07e1baa0fba8547914d3",
+      "fileSha256": "e29581cf0d505d869398fe50fa56e8393dee046e7c4b07e1baa0fba8547914d3"
+    },
+    {
+      "kind": "css",
+      "id": "fix-dashboard-v349",
+      "file": "src/css/19-fix-dashboard-v349.css",
+      "originalLine": 4795,
+      "originalContentBytes": 2250,
+      "originalContentSha256": "d255870e2899cda016a08cf3944ba03787f07e2b63067786edc740d2159f7bd8",
+      "fileSha256": "d255870e2899cda016a08cf3944ba03787f07e2b63067786edc740d2159f7bd8"
+    },
+    {
+      "kind": "css",
+      "id": "fix-shared-budget-v350",
+      "file": "src/css/20-fix-shared-budget-v350.css",
+      "originalLine": 4863,
+      "originalContentBytes": 1340,
+      "originalContentSha256": "da35481be797d88a0dedd75b48548e5a931d49699aacb1ab53e2dbafbfabc948",
+      "fileSha256": "da35481be797d88a0dedd75b48548e5a931d49699aacb1ab53e2dbafbfabc948"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-v352-shared-visibility",
+      "file": "src/css/21-ulju-v352-shared-visibility.css",
+      "originalLine": 4892,
+      "originalContentBytes": 437,
+      "originalContentSha256": "df6eb7c758ead63c8c7a56e57218aab50b570f5a940ef600c74b5edb398c5daf",
+      "fileSha256": "df6eb7c758ead63c8c7a56e57218aab50b570f5a940ef600c74b5edb398c5daf"
+    },
+    {
+      "kind": "css",
+      "id": "v355-budget-selection-patch",
+      "file": "src/css/22-v355-budget-selection-patch.css",
+      "originalLine": 4904,
+      "originalContentBytes": 4470,
+      "originalContentSha256": "281da92f501f7cf652b77be44e1b197b46602253af21deb9d96cb726503be609",
+      "fileSha256": "281da92f501f7cf652b77be44e1b197b46602253af21deb9d96cb726503be609"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-v361-review-zero-spacing",
+      "file": "src/css/23-ulju-v361-review-zero-spacing.css",
+      "originalLine": 5070,
+      "originalContentBytes": 273,
+      "originalContentSha256": "203bc3759905b1ad933a8e3a36f21d426575344c7b8b394a6c15fb38607a0d4f",
+      "fileSha256": "203bc3759905b1ad933a8e3a36f21d426575344c7b8b394a6c15fb38607a0d4f"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-v362-stalled-card-typography",
+      "file": "src/css/24-ulju-v362-stalled-card-typography.css",
+      "originalLine": 5079,
+      "originalContentBytes": 4695,
+      "originalContentSha256": "8f2e31ccebfe770fceb706295fedc7eff447cf2e64c5ffea4b815e0593666b45",
+      "fileSha256": "8f2e31ccebfe770fceb706295fedc7eff447cf2e64c5ffea4b815e0593666b45"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-v363-stalled-card-compact",
+      "file": "src/css/25-ulju-v363-stalled-card-compact.css",
+      "originalLine": 5264,
+      "originalContentBytes": 1826,
+      "originalContentSha256": "24b71febd24dcdc2dcb70d42194016da576819e41e242a103acfec5b95fa2b88",
+      "fileSha256": "24b71febd24dcdc2dcb70d42194016da576819e41e242a103acfec5b95fa2b88"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-v364-unified-expense-cards",
+      "file": "src/css/26-ulju-v364-unified-expense-cards.css",
+      "originalLine": 5325,
+      "originalContentBytes": 10106,
+      "originalContentSha256": "2027b5a560f4b686967141ad4400df5d3c765d9dc9247a279be871ec04028878",
+      "fileSha256": "2027b5a560f4b686967141ad4400df5d3c765d9dc9247a279be871ec04028878"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-v365-expense-cards-shared",
+      "file": "src/css/27-ulju-v365-expense-cards-shared.css",
+      "originalLine": 5624,
+      "originalContentBytes": 9829,
+      "originalContentSha256": "d72ff1a1ced7ae6d02d5c42c441072a4111fdb0bd8c8f4c4e0f1b68652929ea8",
+      "fileSha256": "d72ff1a1ced7ae6d02d5c42c441072a4111fdb0bd8c8f4c4e0f1b68652929ea8"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-v366-expense-text-polish",
+      "file": "src/css/28-ulju-v366-expense-text-polish.css",
+      "originalLine": 5892,
+      "originalContentBytes": 2387,
+      "originalContentSha256": "a01198418a3e62c07e1a02088d05f6ff83b6f82c652c7a56230030dfaa5edd69",
+      "fileSha256": "a01198418a3e62c07e1a02088d05f6ff83b6f82c652c7a56230030dfaa5edd69"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-v367-expense-card-alignment",
+      "file": "src/css/29-ulju-v367-expense-card-alignment.css",
+      "originalLine": 5937,
+      "originalContentBytes": 4510,
+      "originalContentSha256": "574eef5de523a98af5b932693e8f170a11d09b51659a6d1024199a62d1e1512c",
+      "fileSha256": "574eef5de523a98af5b932693e8f170a11d09b51659a6d1024199a62d1e1512c"
+    },
+    {
+      "kind": "css",
+      "id": "ulju-v368-polish",
+      "file": "src/css/30-ulju-v368-polish.css",
+      "originalLine": 6057,
+      "originalContentBytes": 1135,
+      "originalContentSha256": "7be03567c06bddfe7f99fc3688ec4882afa456a338b3eb2d2205e8a8be35be28",
+      "fileSha256": "7be03567c06bddfe7f99fc3688ec4882afa456a338b3eb2d2205e8a8be35be28"
+    },
+    {
+      "kind": "css",
+      "id": "v369-year-chart-value-alignment",
+      "file": "src/css/31-v369-year-chart-value-alignment.css",
+      "originalLine": 6085,
+      "originalContentBytes": 1949,
+      "originalContentSha256": "bc0453889d5c0ba9ceaa4fdeb556c0090333011ee8aa78ca1eba34d6cebbaad2",
+      "fileSha256": "bc0453889d5c0ba9ceaa4fdeb556c0090333011ee8aa78ca1eba34d6cebbaad2"
+    },
+    {
+      "kind": "css",
+      "id": "v370-chart-pair-and-progress-ink",
+      "file": "src/css/32-v370-chart-pair-and-progress-ink.css",
+      "originalLine": 6156,
+      "originalContentBytes": 1598,
+      "originalContentSha256": "cbc0163aa88180b4ef061b8a7a88d0cb386974c12da06a45c48eafcf59a1f58b",
+      "fileSha256": "cbc0163aa88180b4ef061b8a7a88d0cb386974c12da06a45c48eafcf59a1f58b"
+    },
+    {
+      "kind": "css",
+      "id": "v372-project-detail-adjustments",
+      "file": "src/css/33-v372-project-detail-adjustments.css",
+      "originalLine": 6197,
+      "originalContentBytes": 3746,
+      "originalContentSha256": "26f26081a073aafa31214c02b301624a819296597a327e0eb518c210fd83b0a0",
+      "fileSha256": "26f26081a073aafa31214c02b301624a819296597a327e0eb518c210fd83b0a0"
+    },
+    {
+      "kind": "css",
+      "id": "v374-project-detail-and-rate-refinements",
+      "file": "src/css/34-v374-project-detail-and-rate-refinements.css",
+      "originalLine": 6271,
+      "originalContentBytes": 2546,
+      "originalContentSha256": "d6a9d04fcbb000cf2ac2fc7a0699dc6f147b51d1efbb7173e3ad0a1f81fc6d55",
+      "fileSha256": "d6a9d04fcbb000cf2ac2fc7a0699dc6f147b51d1efbb7173e3ad0a1f81fc6d55"
+    },
+    {
       "kind": "data",
-      "marker": "__ULJU_DATA_EXECUTION_DATA__",
-      "file": "src/data/execution-data.json",
-      "bytes": 313450,
-      "sha256": "c195d60b6bbe204e6603542933eec7a670699911a1ce1cdf2d8cf07f444332b0"
+      "id": "guide-reference-pdf",
+      "file": "src/data/01-guide-reference-pdf.js",
+      "originalLine": 6700,
+      "originalContentBytes": 1193680,
+      "originalContentSha256": "a3fcb3dff07df39c9c92eda51f2dfafaf0146a0dd5c19148eb3fa0bedc92e3b3",
+      "fileSha256": "f803f30e528eae0f5c2f0f6cd1cbd193a8c0d6f24c6a67712b14067c27300f0c"
     },
     {
-      "id": "group-data",
       "kind": "data",
-      "marker": "__ULJU_DATA_GROUP_DATA__",
-      "file": "src/data/group-data.json",
-      "bytes": 31569,
-      "sha256": "d87abd12d3a12bbaf8291bf7633d1f225c2312ace3f2febda00195d7d6b26291"
+      "id": "guide-reference-pages",
+      "file": "src/data/02-guide-reference-pages.js",
+      "originalLine": 6701,
+      "originalContentBytes": 69509,
+      "originalContentSha256": "699be36423c91d87270dcc4a6312074a130ffd22438f2aae0b19c38782d59036",
+      "fileSha256": "8ba1da09794b6e23e49a52a0ecd678ec88aa8e7bb578dd79f70f51689e43921f"
     },
     {
-      "id": "child-data",
       "kind": "data",
-      "marker": "__ULJU_DATA_CHILD_DATA__",
-      "file": "src/data/child-data.json",
-      "bytes": 1523,
-      "sha256": "1a060c10c20bdb8ba21e2e8e44d8124d27c181ff96abadea2ef8f761ada2e21e"
+      "id": "dept-bundle-건강관리과",
+      "file": "src/data/03-health-management.js",
+      "originalLine": 6707,
+      "originalContentBytes": 2838299,
+      "originalContentSha256": "1dd781507b5fd54413e9373d39318468497fee72b4db7feadd6fc39c2b34efa2",
+      "fileSha256": "7ceeae5e461fb1f9baaf2714c639b5194e0ae5188503a24550d9b35ac9f97d5a"
     },
     {
-      "id": "historical-data",
       "kind": "data",
-      "marker": "__ULJU_DATA_HISTORICAL_DATA__",
-      "file": "src/data/historical-data.json",
-      "bytes": 1184629,
-      "sha256": "250cca4191e3839bcacda2f8439f1d67dd08423de0d3dbabe00af4f9291a86d3"
+      "id": "dept-bundle-보건과",
+      "file": "src/data/04-public-health.js",
+      "originalLine": 6708,
+      "originalContentBytes": 1793772,
+      "originalContentSha256": "4653196ca17dc7dd7325a5c5aa5d2149a45bb11fd3c9740eb4df6681713906e3",
+      "fileSha256": "3147ea6f011169f75743bb1e2d122fb45d6d975ec10200941694d601486dfe8c"
     },
     {
-      "id": "budget-data",
       "kind": "data",
-      "marker": "__ULJU_DATA_BUDGET_DATA__",
-      "file": "src/data/budget-data.json",
-      "bytes": 93663,
-      "sha256": "cc5b45692ad2a783094274e3da52d54408090ff1b9f23717e904774bb413b6e5"
+      "id": "dept-bundle-기획예산실",
+      "file": "src/data/05-planning-budget.js",
+      "originalLine": 6709,
+      "originalContentBytes": 444647,
+      "originalContentSha256": "53926c7b2d4e14bb48e6e654d821d75fffbd1cb2c8a75a3c424c4c408e72fec7",
+      "fileSha256": "dd9e6e66e30df9cd4d3765a0afff49e8f8f83da429b64eabb0cc1c7593023758"
     },
     {
-      "id": "page-data",
       "kind": "data",
-      "marker": "__ULJU_DATA_PAGE_DATA__",
-      "file": "src/data/page-data.json",
-      "bytes": 172370,
-      "sha256": "b9a452f96a4ad247d84ebd30bc5f33cf4e7219f63f5fe819cea2a15ebc6c6fcf"
+      "id": "dept-bundle-에너지정책과",
+      "file": "src/data/06-energy-policy.js",
+      "originalLine": 6710,
+      "originalContentBytes": 1148609,
+      "originalContentSha256": "9076d8ab7a5297a80167562f6755f8675593668bb38357ddbcd5a393582151a6",
+      "fileSha256": "a8eb94d9da50b531f625b04900303e75e0bc0311bded4a97aa607b73d5f2ac3b"
     },
     {
-      "id": "vector-data",
       "kind": "data",
-      "marker": "__ULJU_DATA_VECTOR_DATA__",
-      "file": "src/data/vector-data.json",
-      "bytes": 1811519,
-      "sha256": "2ba20540f07ccc6addf9a72f9dda464c3e472d5106b053754cc725b183e80c1c"
+      "id": "dept-bundle-지역경제과",
+      "file": "src/data/07-local-economy.js",
+      "originalLine": 6711,
+      "originalContentBytes": 499530,
+      "originalContentSha256": "305db8198db7ee2719581b438890b12326b0166cbd333f0930b69f217df227b7",
+      "fileSha256": "7de4a64a3b3b53646ed8b73681876fe7a0dcf1ce990a092bef9a6799bff823f0"
     },
     {
-      "id": "funding-data",
-      "kind": "data",
-      "marker": "__ULJU_DATA_FUNDING_DATA__",
-      "file": "src/data/funding-data.json",
-      "bytes": 86344,
-      "sha256": "bdf216d698e84e5cce6973753e52fe81837b6d91be86335f5f9cf86bc84805ec"
+      "kind": "javascript",
+      "id": "dept-bootstrap",
+      "file": "src/js/01-department-bootstrap.js",
+      "originalLine": 6712,
+      "originalContentBytes": 1773,
+      "originalContentSha256": "a1f804bd137f4fb480fcdc66e4158d3a68eeef363d02f8e5a25c3688fc1f0e37",
+      "fileSha256": "a1f804bd137f4fb480fcdc66e4158d3a68eeef363d02f8e5a25c3688fc1f0e37"
     },
     {
-      "id": "phase-data",
-      "kind": "data",
-      "marker": "__ULJU_DATA_PHASE_DATA__",
-      "file": "src/data/phase-data.json",
-      "bytes": 19101,
-      "sha256": "d812159938c5e484cded7f65e9d526afc01217d5939e9b3ace844f06bc9815a1"
+      "kind": "javascript",
+      "id": null,
+      "file": "src/js/02-app-core.js",
+      "originalLine": 6737,
+      "originalContentBytes": 223701,
+      "originalContentSha256": "a27e3e949d9c2217ab729b98dcf1ffbf8f85c3dfa7f6277622011012df232c59",
+      "fileSha256": "a27e3e949d9c2217ab729b98dcf1ffbf8f85c3dfa7f6277622011012df232c59"
     },
     {
-      "id": "fiscal-band-data",
-      "kind": "data",
-      "marker": "__ULJU_DATA_FISCAL_BAND_DATA__",
-      "file": "src/data/fiscal-band-data.json",
-      "bytes": 99887,
-      "sha256": "340095d79153a1d0d2d327e40ef48ad5348e40b9f640eae2221519e9d149699d"
+      "kind": "javascript",
+      "id": null,
+      "file": "src/js/03-jszip-3.10.1.js",
+      "originalLine": 9705,
+      "originalContentBytes": 97630,
+      "originalContentSha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
+      "fileSha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e"
     },
     {
-      "id": "script-03",
-      "kind": "script",
-      "marker": "__ULJU_SCRIPT_03__",
-      "file": "src/scripts/03-imports.js",
-      "bytes": 79296,
-      "sha256": "f2adc8ee75196e0cea95978437cfda4a152b9ad0c91f81dcb5e96afa376a6b58"
+      "kind": "javascript",
+      "id": null,
+      "file": "src/js/04-execution-import-dashboard.js",
+      "originalLine": 9718,
+      "originalContentBytes": 120662,
+      "originalContentSha256": "fc7b9dd6c141437a4f52d856c80257e3e86dcb722f60224f16edfbf045a8937a",
+      "fileSha256": "fc7b9dd6c141437a4f52d856c80257e3e86dcb722f60224f16edfbf045a8937a"
     },
     {
-      "id": "script-04",
-      "kind": "script",
-      "marker": "__ULJU_SCRIPT_04__",
-      "file": "src/scripts/04-search-link.js",
-      "bytes": 1100,
-      "sha256": "c82361075d49205aafce43fb2f29a31e5f9244ca18d7909a7733c5dd9e5cc07d"
+      "kind": "javascript",
+      "id": null,
+      "file": "src/js/05-bottom-search.js",
+      "originalLine": 11009,
+      "originalContentBytes": 1084,
+      "originalContentSha256": "76c569e6f83e6747e4e3579c643bc5b5f6ecc80c99247adcebfe3b0d039c64db",
+      "fileSha256": "76c569e6f83e6747e4e3579c643bc5b5f6ecc80c99247adcebfe3b0d039c64db"
     },
     {
-      "id": "script-02",
-      "kind": "script",
-      "marker": "__ULJU_SCRIPT_02__",
-      "file": "src/scripts/02-jszip-3.10.1.js",
-      "bytes": 97630,
-      "sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e"
+      "kind": "javascript",
+      "id": "intro-empty-onboarding-js",
+      "file": "src/js/06-intro-empty-onboarding.js",
+      "originalLine": 11044,
+      "originalContentBytes": 2502,
+      "originalContentSha256": "b335413cd8e8a872c8db9e904a3517a1838110b4c33491c9f2476a931d1c1f8e",
+      "fileSha256": "b335413cd8e8a872c8db9e904a3517a1838110b4c33491c9f2476a931d1c1f8e"
     },
     {
-      "id": "script-01",
-      "kind": "script",
-      "marker": "__ULJU_SCRIPT_01__",
-      "file": "src/scripts/01-app-core.js",
-      "bytes": 139386,
-      "sha256": "84fd00c11a3228179c5595b6ec889c58211af58119c8e8bb4b7287c110cc4c87"
+      "kind": "javascript",
+      "id": "ulju-motion-controller-v338",
+      "file": "src/js/07-motion-controller.js",
+      "originalLine": 11090,
+      "originalContentBytes": 1977,
+      "originalContentSha256": "6018fcab842029de0e6a51bd6148708ac110d2750ea8be59069a7fc78074cf92",
+      "fileSha256": "6018fcab842029de0e6a51bd6148708ac110d2750ea8be59069a7fc78074cf92"
+    },
+    {
+      "kind": "javascript",
+      "id": "v355-budget-selection-layout-script",
+      "file": "src/js/08-budget-selection-layout.js",
+      "originalLine": 11132,
+      "originalContentBytes": 3172,
+      "originalContentSha256": "7e5955427af94292ac477a7c2c9909221903e8d95127fa8e8eb78c38cb0fcafa",
+      "fileSha256": "7e5955427af94292ac477a7c2c9909221903e8d95127fa8e8eb78c38cb0fcafa"
+    },
+    {
+      "kind": "image",
+      "file": "src/assets/brand-logo.png",
+      "originalContentBytes": 265297,
+      "fileSha256": "0566a781a2794d86cff13880c78148fc10755257931904f570e4fc038aa04fe3"
+    },
+    {
+      "kind": "image",
+      "file": "src/assets/onboarding-guide.png",
+      "originalContentBytes": 187834,
+      "fileSha256": "e657318e1300fa176bc6661a369149fad3ee32cea950b6b593456d19fcd76ff8"
     }
-  ],
-  "build_strategy": "빌드 시 분리한 내용을 원래 위치에 삽입하여 원본과 바이트 단위로 동일한 dist/index.html 재구성",
-  "warnings": [
-    "원본에 내부 예산·집행 적요가 포함될 수 있으며 빌드된 HTML은 방문자에게 공개됩니다.",
-    "조직 승인 없이 공개 GitHub 또는 공개 CloudType에 배포하지 마세요."
   ]
 }

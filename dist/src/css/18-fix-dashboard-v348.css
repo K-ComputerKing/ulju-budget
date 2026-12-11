@@ -1,0 +1,53 @@
+
+/* v3.3.48: small, scoped adjustments; preserve the original 70% bar and right edge. */
+/* The 70%-width bar stays right-aligned under the budget amount.
+   Position the donut next to the START of the bar, rather than in the
+   fixed grid column a full 30% away.  Both are positioned against the
+   same middle track, so the gap stays small at different viewport widths. */
+#dashboard-home .simple-project-right > .funding-mini-donut {
+  grid-column:2;
+  grid-row:1 / 3;
+  justify-self:end;
+  align-self:center;
+  margin-right:calc(70% + 8px);
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-metrics > .funding-mini-donut {
+  grid-column:2;
+  grid-row:1 / 3;
+  justify-self:end;
+  align-self:center;
+  margin-right:calc(70% + 8px);
+}
+/* The visual donut was enlarged by v3.3.47 (scale 1.2).
+   Leave that scale and all progress-bar sizing untouched. */
+/* One more point for the stalled-payment amount only. */
+#dashboard-home .stalled-items .stalled-item .rq-amount.stalled-money { font-size:18px; }
+/* Match '전체 보기' / '간단히 보기' to a compact 90px width. */
+#dashboard-home .review-quick-head .review-quick-open {
+  width:90px;
+  min-width:90px;
+  flex:0 0 90px;
+}
+/* Empty match description: roughly half a line height (6px) higher. */
+#dashboard-home .review-quick.rq-zero-state:not(.full-mode) .review-quick-description {
+  top:calc(50% + 5px);
+}
+/* The execution percentage printed INSIDE the bar: one point larger. */
+#dashboard-home .simple-project-right .simple-project-progress-value,
+#dashboard-home #simple-modal:not(.stat-detail) .stat-metrics .simple-project-progress-value {
+  font-size:12.5px;
+}
+@media (max-width:720px) {
+  #dashboard-home .review-quick-head .review-quick-open {
+    width:90px;
+    min-width:90px;
+    flex:0 0 90px;
+  }
+}
+@media (max-width:460px) {
+  #dashboard-home .stalled-items .stalled-item .rq-amount.stalled-money { font-size:17px; }
+  #dashboard-home .simple-project-right > .funding-mini-donut,
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-metrics > .funding-mini-donut {
+    margin-right:calc(70% + 7px);
+  }
+}

@@ -1,0 +1,66 @@
+
+/* v3.3.49 — donut gap: 4px -> 10px. Leave bar size and right edge unchanged. */
+#dashboard-home .simple-project-right > .funding-mini-donut,
+#dashboard-home #simple-modal:not(.stat-detail) .stat-metrics > .funding-mini-donut {
+  margin-right:calc(70% + 14px);
+}
+@media (max-width:460px) {
+  #dashboard-home .simple-project-right > .funding-mini-donut,
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-metrics > .funding-mini-donut {
+    margin-right:calc(70% + 13px);
+  }
+}
+/* Shared-budget progress percentages: one step larger on desktop and mobile. */
+#dashboard-home .shared-budget-bar-percent {font-size:13px;}
+@media (max-width:700px){
+  #dashboard-home .shared-budget-bar-percent {font-size:11px;}
+}
+/* Keep white numbers legible on the orange profile's bar. */
+/* Orange members follow the same 50% ink threshold as every other owner. */
+#dashboard-home .shared-budget-bar-percent.on-orange:not(.on-dark) {
+  color:#111111;
+  text-shadow:0 1px 1px rgba(255,255,255,.45);
+}
+#dashboard-home .shared-budget-bar-percent.on-orange.on-dark {
+  color:#ffffff;
+  text-shadow:0 1px 2px rgba(55,31,18,.65);
+}
+/* Reuse the existing ⓘ popup's toggle/hover behavior for unallocated amounts. */
+#dashboard-home .shared-budget-unallocated-popup {
+  max-height:min(70vh,540px);
+  overflow-y:auto;
+}
+#dashboard-home .shared-budget-calc-summary-title {
+  margin:5px 4px 9px;
+  color:#2B4E76;
+  font-size:12px;
+  font-weight:800;
+}
+#dashboard-home .shared-budget-calc-summary {
+  border:1px solid #E3EAF3;
+  border-radius:9px;
+  padding:7px 11px;
+  background:#F9FBFE;
+}
+#dashboard-home .shared-budget-calc-summary > div {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:5px 0;
+  font-size:12px;
+  line-height:1.5;
+}
+#dashboard-home .shared-budget-calc-summary b {white-space:nowrap;color:#244A75;}
+#dashboard-home .shared-budget-calc-summary .shared-budget-calc-owner {
+  padding-left:12px;color:#7A8BA2;font-size:11px;
+}
+#dashboard-home .shared-budget-calc-summary .shared-budget-calc-result {
+  border-top:1px solid #DCE6F1;
+  margin-top:4px;
+  padding-top:10px;
+  font-weight:800;
+}
+#dashboard-home .shared-budget-calc-explain {
+  font-size:11px;
+  line-height:1.6;
+  color:#7A8BA2;
+  margin:9px 4px 12px;
+}

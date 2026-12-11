@@ -1,0 +1,34 @@
+
+/* v3.3.47 — restore the original 70%-width progress bars of v3.3.44.
+   Their right edges continue to align with the budget amounts. */
+#dashboard-home .simple-project-right .simple-project-progress-row .simple-project-progress {
+  flex:0 1 70%;
+  width:70%;
+  min-width:0;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-metrics .stat-progress-line .simple-project-progress {
+  flex:0 1 70%;
+  width:70%;
+  min-width:0;
+}
+/* Preserve the donut's horizontal centre. Grow only its appearance by 20%,
+   and centre it vertically within the two-row (budget + progress) block. */
+#dashboard-home .simple-project-right > .funding-mini-donut,
+#dashboard-home #simple-modal:not(.stat-detail) .stat-metrics > .funding-mini-donut {
+  grid-row:1 / 3;
+  align-self:center;
+  justify-self:center;
+  transform:scale(1.2);
+  transform-origin:center center;
+}
+/* Current-dashboard 3-year chart: legibility, one px larger in each label. */
+#dashboard-home #current-history-comparison .hist-compare-legend { font-size:12px; }
+#dashboard-home #current-history-comparison .insight-hist-v-label { font-size:14px; }
+#dashboard-home #current-history-comparison .insight-hist-v-numbers span { font-size:12px; }
+#dashboard-home #current-history-comparison .hist-compare-caption { text-align:right; }
+@media(max-width:700px){
+  #dashboard-home #current-history-comparison .insight-hist-v-numbers span { font-size:10px; }
+}
+@media(max-width:390px){
+  #dashboard-home #current-history-comparison .insight-hist-v-numbers span { font-size:9px; }
+}

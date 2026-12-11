@@ -1,0 +1,30 @@
+
+/* v3.3.34: align the record date below the amount in the follow-up card,
+   matching the right-aligned amount/detail hierarchy of the expense list. */
+#dashboard-home .stalled-item .stalled-money-stack {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  justify-self:end;
+  gap:3px;
+  min-width:0;
+}
+#dashboard-home .stalled-item .stalled-money-stack .stalled-context {
+  display:block;
+  margin:0;
+  font-size:10px;
+  line-height:1.45;
+  font-weight:500;
+  color:#7a8ca4;
+  text-align:right;
+  white-space:nowrap;
+  overflow:visible;
+  text-overflow:clip;
+}
+@media(max-width:900px){
+  #dashboard-home .stalled-item .stalled-money-stack {
+    grid-column:2;
+    grid-row:2;
+  }
+}

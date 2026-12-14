@@ -1,0 +1,55 @@
+
+/* v3.3.38: gentle, one-shot UI animations; no libraries and no layout-affecting geometry. */
+@keyframes uljuCardIn {
+ from { opacity:0; transform:translate3d(0,7px,0); }
+ to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes uljuViewIn {
+ from { opacity:.55; transform:translate3d(0,5px,0); }
+ to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes uljuRateFill {
+ from { transform:scaleX(0); }
+ to { transform:scaleX(1); }
+}
+@keyframes uljuToastAppear {
+ from { opacity:0; transform:translate(-50%,10px) scale(.98); }
+ to { opacity:1; transform:translate(-50%,0) scale(1); }
+}
+#dashboard-home.ulju-enter .dash-top,
+#dashboard-home.ulju-enter .source-status,
+#dashboard-home.ulju-enter #shared-budget-view:not([hidden]),
+#main-workspace.ulju-enter:not(.dashboard-mode) .pagehint,
+#main-workspace.ulju-enter:not(.dashboard-mode) .document-area {
+ animation:uljuViewIn 500ms cubic-bezier(.22,.61,.36,1) both;
+}
+#dashboard-home.ulju-enter .simple-metrics > .simple-metric,
+#dashboard-home.ulju-enter .review-quick,
+#dashboard-home.ulju-enter .simple-project-panel {
+ animation:uljuCardIn 500ms cubic-bezier(.22,.61,.36,1) both;
+}
+#dashboard-home.ulju-enter .simple-metrics > .simple-metric:nth-child(2){animation-delay:20ms}
+#dashboard-home.ulju-enter .simple-metrics > .simple-metric:nth-child(3){animation-delay:40ms}
+#dashboard-home.ulju-enter .simple-metrics > .simple-metric:nth-child(4){animation-delay:60ms}
+#dashboard-home.ulju-enter .simple-project-panel{animation-delay:60ms}
+/* Animate visual fill, not actual percent/width: no recalculation or progress position shift. */
+#dashboard-home .simple-thinbar > #simple-bar {transition:width 500ms ease-out}
+#dashboard-home.ulju-enter .simple-thinbar > #simple-bar {
+ transform-origin:left center;
+ animation:uljuRateFill 560ms cubic-bezier(.25,.6,.36,1) both;
+}
+/* Existing toast content and dismissal timer remain unchanged. */
+#toast.toast {transition:opacity 500ms ease,transform 500ms ease}
+#toast.toast.on {animation:uljuToastAppear 500ms ease-out both}
+#toast.toast.ulju-saved:before {
+ content:'✓';display:inline-grid;place-items:center;
+ width:17px;height:17px;border-radius:50%;margin-right:7px;
+ background:#e3f6e8;color:#12613b;font-size:12px;font-weight:800;
+ vertical-align:middle;
+}
+/* Follow OS accessibility preference, including animations already present in earlier versions. */
+@media (prefers-reduced-motion:reduce) {
+ *,*::before,*::after {animation-duration:0.01ms !important;animation-delay:0ms !important;
+   animation-iteration-count:1 !important;transition-duration:0.01ms !important;
+   scroll-behavior:auto !important;}
+}

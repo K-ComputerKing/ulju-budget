@@ -1,0 +1,2 @@
+
+(function(){try{const r=JSON.parse(sessionStorage.getItem('ulju-demo-resume')||'null');if(r&&r.v===1&&r.department==='건강관리과'&&localStorage.getItem('ulju-dept')!=='보건과'&&(localStorage.getItem('ulju-dept')||'건강관리과')===r.department){document.documentElement.classList.add('ulju-demo-resuming');window.addEventListener('load',()=>{document.documentElement.classList.remove('ulju-demo-resuming');},{once:true});}}catch(_){}})();

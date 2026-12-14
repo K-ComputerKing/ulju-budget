@@ -1,0 +1,163 @@
+
+/* v3.3.56 – budget-selection sidebar layout patch */
+#main-workspace:not(.dashboard-mode) > #bulkbar,
+#main-workspace:not(.dashboard-mode) > .source-status{
+  display:none !important;
+}
+#main-workspace:not(.dashboard-mode) .amount-sidebar{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+#main-workspace:not(.dashboard-mode) .amount-card{
+  padding-bottom:16px;
+}
+#main-workspace:not(.dashboard-mode) .amount-selection-actions{
+  grid-column:1 / -1;
+  display:flex;
+  width:100%;
+  margin:10px 0 14px;
+}
+#main-workspace:not(.dashboard-mode) .amount-selection-actions .bulkactions{
+  display:flex;
+  width:100%;
+  gap:10px;
+}
+#main-workspace:not(.dashboard-mode) .amount-selection-actions .bulkactions > button{
+  flex:1 1 0;
+  width:auto !important;
+  min-width:0 !important;
+  height:38px;
+  border-radius:999px;
+}
+#main-workspace:not(.dashboard-mode) .amount-selection-actions .bulkactions > #open-bulk,
+#main-workspace:not(.dashboard-mode) .amount-selection-actions .bulkactions > #clear-draft{
+  flex:1 1 0;
+  width:auto !important;
+  min-width:0 !important;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-card{
+  background:#fff;
+  border:1px solid #dde6f2;
+  border-radius:18px;
+  box-shadow:0 4px 18px rgba(35,57,93,.06);
+  padding:14px 14px 16px;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-card-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+  color:#315e9b;
+  font-size:18px;
+  font-weight:900;
+  font-family:'NanumSquare',sans-serif;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-card-head .source-status-icon{
+  width:30px;
+  height:30px;
+  flex:0 0 30px;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-card-body{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-card-body label{
+  display:none;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-card-body .viewer-source-select{
+  width:100%;
+  font-size:13px;
+  font-weight:800;
+  color:#3a5f90;
+  border:1px solid #d4deed;
+  border-radius:9px;
+  padding:8px 28px 8px 10px;
+  background:#f8fbff;
+}
+@media(max-width:1350px){
+  #main-workspace:not(.dashboard-mode) .amount-sidebar{
+    width:min(975px,100%);
+    margin:0 auto;
+  }
+}
+@media(max-width:760px){
+  #main-workspace:not(.dashboard-mode) .amount-selection-actions .bulkactions{
+    gap:8px;
+  }
+  #main-workspace:not(.dashboard-mode) .amount-source-card-head{
+    font-size:17px;
+  }
+}
+
+/* v3.3.56: Three sidebar headings share a single typographic scale. */
+#main-workspace:not(.dashboard-mode) .amount-card .amount-card-head,
+#main-workspace:not(.dashboard-mode) .amount-card .amount-card-head.confirmed,
+#main-workspace:not(.dashboard-mode) .amount-source-card-head {
+  font-family:'NanumSquare','나눔스퀘어',sans-serif;
+  font-weight:900;
+  font-size:18px;
+  line-height:1.35;
+  color:#315e9b;
+  letter-spacing:-.35px;
+}
+/* Accessible, native select overlays a wrapping, fully visible value. */
+#main-workspace:not(.dashboard-mode) .amount-source-card-body .amount-source-combo {
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:43px;
+  width:100%;
+  min-width:0;
+  border:1px solid #d4deed;
+  border-radius:9px;
+  background:#f8fbff;
+  box-sizing:border-box;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-combo:focus-within {
+  outline:2px solid #268afa;
+  outline-offset:2px;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-display {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  padding:10px 28px 10px 10px;
+  font-family:'NanumGothic','나눔고딕',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.6;
+  color:#3a5f90;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+  pointer-events:none;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-chevron {
+  position:absolute;
+  top:50%;right:10px;
+  transform:translateY(-50%);
+  font-size:12px;
+  color:#4d719f;
+  pointer-events:none;
+}
+#main-workspace:not(.dashboard-mode) .amount-source-combo select#budget-snapshot-select {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  padding:0;
+  margin:0;
+  opacity:0;
+  cursor:pointer;
+  z-index:1;
+  appearance:none;
+  -webkit-appearance:none;
+}
+@media(max-width:760px){
+ #main-workspace:not(.dashboard-mode) .amount-card .amount-card-head,
+ #main-workspace:not(.dashboard-mode) .amount-card .amount-card-head.confirmed,
+ #main-workspace:not(.dashboard-mode) .amount-source-card-head {font-size:18px;}
+}
+

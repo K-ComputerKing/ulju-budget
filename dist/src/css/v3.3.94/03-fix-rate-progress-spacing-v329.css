@@ -1,0 +1,10 @@
+
+/* 집행률 카드: 삭제한 안내문(한 줄 + 위쪽 간격)이 차지하던 높이만 복구.
+   문구는 계속 숨겨두고, 막대는 다른 지표 카드와 균형 맞는 기존 높이로 복원. */
+#dashboard-home .simple-metrics > .rate-metric::after {
+  content: "";
+  display: block;
+  height: 25px;
+  flex: 0 0 25px;
+  pointer-events: none;
+}

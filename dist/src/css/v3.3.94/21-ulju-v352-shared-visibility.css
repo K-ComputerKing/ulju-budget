@@ -1,0 +1,8 @@
+
+#dashboard-home.shared-budget-active > .source-status {display:flex; margin:8px 0 17px;}
+/* Animate only the section being opened, never the profile picker or global body. */
+#dashboard-home .shared-budget-stat-body.is-opening,
+#dashboard-home .shared-budget-stat-body.is-closing {overflow:hidden;}
+@media (prefers-reduced-motion:reduce){
+ #dashboard-home .shared-budget-stat-body{animation:none!important;transition:none!important;}
+}

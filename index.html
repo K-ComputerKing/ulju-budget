@@ -1,4 +1,38 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="app-version" content="3.3.94"><meta name="viewport" content="width=device-width,initial-scale=1"><title>울주온살림 — 울주군 공유 예산관리 시스템</title><script src="./js/resume-init.js"></script><link rel="stylesheet" href="./css/style.css">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="app-version" content="3.3.94"><meta name="viewport" content="width=device-width,initial-scale=1"><title>울주온살림 — 울주군 공유 예산관리 시스템</title><script src="./src/js/v3.3.94/resume-init.js"></script><link rel="stylesheet" href="./src/css/v3.3.94/01-base.css">
+<link rel="stylesheet" href="./src/css/v3.3.94/02-intro-onboarding-css.css" id="intro-onboarding-css">
+<link rel="stylesheet" href="./src/css/v3.3.94/03-fix-rate-progress-spacing-v329.css" id="fix-rate-progress-spacing-v329">
+<link rel="stylesheet" href="./src/css/v3.3.94/04-fix-stalled-expense-record-date-v334.css" id="fix-stalled-expense-record-date-v334">
+<link rel="stylesheet" href="./src/css/v3.3.94/05-fix-expense-card-align-v335.css" id="fix-expense-card-align-v335">
+<link rel="stylesheet" href="./src/css/v3.3.94/06-fix-profile-gate-double-scroll-v336.css" id="fix-profile-gate-double-scroll-v336">
+<link rel="stylesheet" href="./src/css/v3.3.94/07-ulju-motion-v338.css" id="ulju-motion-v338">
+<link rel="stylesheet" href="./src/css/v3.3.94/08-fix-quick-match-status-center-v338.css" id="fix-quick-match-status-center-v338">
+<link rel="stylesheet" href="./src/css/v3.3.94/09-fix-profile-gate-actions-v339.css" id="fix-profile-gate-actions-v339">
+<link rel="stylesheet" href="./src/css/v3.3.94/10-fix-profile-gate-title-edit-v340.css" id="fix-profile-gate-title-edit-v340">
+<link rel="stylesheet" href="./src/css/v3.3.94/11-fix-profile-gate-v341.css" id="fix-profile-gate-v341">
+<link rel="stylesheet" href="./src/css/v3.3.94/12-fix-profile-nickname-v342.css" id="fix-profile-nickname-v342">
+<link rel="stylesheet" href="./src/css/v3.3.94/13-fix-profile-picker-v343.css" id="fix-profile-picker-v343">
+<link rel="stylesheet" href="./src/css/v3.3.94/14-fix-dashboard-v344.css" id="fix-dashboard-v344">
+<link rel="stylesheet" href="./src/css/v3.3.94/15-fix-dashboard-v345.css" id="fix-dashboard-v345">
+<link rel="stylesheet" href="./src/css/v3.3.94/16-fix-dashboard-v346.css" id="fix-dashboard-v346">
+<link rel="stylesheet" href="./src/css/v3.3.94/17-fix-dashboard-v347.css" id="fix-dashboard-v347">
+<link rel="stylesheet" href="./src/css/v3.3.94/18-fix-dashboard-v348.css" id="fix-dashboard-v348">
+<link rel="stylesheet" href="./src/css/v3.3.94/19-fix-dashboard-v349.css" id="fix-dashboard-v349">
+<link rel="stylesheet" href="./src/css/v3.3.94/20-fix-shared-budget-v350.css" id="fix-shared-budget-v350">
+<link rel="stylesheet" href="./src/css/v3.3.94/21-ulju-v352-shared-visibility.css" id="ulju-v352-shared-visibility">
+<link rel="stylesheet" href="./src/css/v3.3.94/22-v355-budget-selection-patch.css" id="v355-budget-selection-patch">
+<link rel="stylesheet" href="./src/css/v3.3.94/23-ulju-v361-review-zero-spacing.css" id="ulju-v361-review-zero-spacing">
+<link rel="stylesheet" href="./src/css/v3.3.94/24-ulju-v362-stalled-card-typography.css" id="ulju-v362-stalled-card-typography">
+<link rel="stylesheet" href="./src/css/v3.3.94/25-ulju-v363-stalled-card-compact.css" id="ulju-v363-stalled-card-compact">
+<link rel="stylesheet" href="./src/css/v3.3.94/26-ulju-v364-unified-expense-cards.css" id="ulju-v364-unified-expense-cards">
+<link rel="stylesheet" href="./src/css/v3.3.94/27-ulju-v365-expense-cards-shared.css" id="ulju-v365-expense-cards-shared">
+<link rel="stylesheet" href="./src/css/v3.3.94/28-ulju-v366-expense-text-polish.css" id="ulju-v366-expense-text-polish">
+<link rel="stylesheet" href="./src/css/v3.3.94/29-ulju-v367-expense-card-alignment.css" id="ulju-v367-expense-card-alignment">
+<link rel="stylesheet" href="./src/css/v3.3.94/30-ulju-v368-polish.css" id="ulju-v368-polish">
+<link rel="stylesheet" href="./src/css/v3.3.94/31-v369-year-chart-value-alignment.css" id="v369-year-chart-value-alignment">
+<link rel="stylesheet" href="./src/css/v3.3.94/32-v370-chart-pair-and-progress-ink.css" id="v370-chart-pair-and-progress-ink">
+<link rel="stylesheet" href="./src/css/v3.3.94/33-v372-project-detail-adjustments.css" id="v372-project-detail-adjustments">
+<link rel="stylesheet" href="./src/css/v3.3.94/34-v374-project-detail-and-rate-refinements.css" id="v374-project-detail-and-rate-refinements">
+<link rel="stylesheet" href="./src/css/v3.3.94/35-department-brief-css.css" id="department-brief-css">
 
 
 
@@ -462,34 +496,34 @@
  </section>
 </div>
 <script type="application/pdf" id="guide-reference-pdf"></script>
-<script src="./data/guide-pdf.js"></script>
+<script src="./src/data/v3.3.94/guide-pdf.js"></script>
 <script type="application/json" id="guide-reference-pages"></script>
-<script src="./data/guide-pages.js"></script>
+<script src="./src/data/v3.3.94/guide-pages.js"></script>
 
 <script type="application/json" id="execution-data">null</script>
 <script type="application/json" id="group-data">null</script><script type="application/json" id="child-data">null</script><script type="application/json" id="historical-data">null</script>
 
 <script type="application/json" id="budget-data">null</script><script type="application/json" id="page-data">null</script><script type="application/json" id="vector-data">null</script><script type="application/json" id="funding-data">null</script><script type="application/json" id="phase-data">null</script><script type="application/json" id="fiscal-band-data">null</script><script type="application/json" id="budget-funding-data">null</script>
 <script type="application/json" id="dept-bundle-건강관리과"></script>
-<script src="./data/health-management.js"></script>
+<script src="./src/data/v3.3.94/health-management.js"></script>
 <script type="application/json" id="dept-bundle-보건과"></script>
-<script src="./data/public-health.js"></script>
+<script src="./src/data/v3.3.94/public-health.js"></script>
 <script type="application/json" id="dept-bundle-기획예산실"></script>
-<script src="./data/planning-budget.js"></script>
+<script src="./src/data/v3.3.94/planning-budget.js"></script>
 <script type="application/json" id="dept-bundle-에너지정책과"></script>
-<script src="./data/energy-policy.js"></script>
+<script src="./src/data/v3.3.94/energy-policy.js"></script>
 <script type="application/json" id="dept-bundle-지역경제과"></script>
-<script src="./data/regional-economy.js"></script>
+<script src="./src/data/v3.3.94/regional-economy.js"></script>
 <script type="application/json" id="demo-initial-health"></script>
-<script src="./data/demo-initial-health.js"></script>
+<script src="./src/data/v3.3.94/demo-initial-health.js"></script>
 <script type="application/json" id="demo-latest-execution"></script>
-<script src="./data/demo-latest-execution.js"></script>
-<script id="dept-bootstrap" src="./js/dept-bootstrap.js"></script>
-<script src="./js/app.js"></script>
-<script src="./js/vendor/jszip.min.js"></script>
-<script src="./js/execution.js"></script>
+<script src="./src/data/v3.3.94/demo-latest-execution.js"></script>
+<script id="dept-bootstrap" src="./src/js/v3.3.94/dept-bootstrap.js"></script>
+<script src="./src/js/v3.3.94/app.js"></script>
+<script src="./src/js/v3.3.94/vendor/jszip.min.js"></script>
+<script src="./src/js/v3.3.94/execution.js"></script>
 
-<script src="./js/search-sync.js"></script>
+<script src="./src/js/v3.3.94/search-sync.js"></script>
 
 <!-- v119 — show the tutorial only when the currently selected owner has no committed allocations. -->
 <section id="intro-empty-onboarding" role="dialog" aria-modal="true" aria-label="처음 시작하는 예산 관리 3단계" hidden>
@@ -499,14 +533,14 @@
   <div class="intro-footer"><button id="intro-picker" class="intro-picker" type="button">예산 선택·변경</button></div>
  </div>
 </section>
-<script id="intro-empty-onboarding-js" src="./js/intro-onboarding.js"></script>
+<script id="intro-empty-onboarding-js" src="./src/js/v3.3.94/intro-onboarding.js"></script>
 
-<script id="ulju-motion-controller-v338" src="./js/motion-controller.js"></script>
+<script id="ulju-motion-controller-v338" src="./src/js/v3.3.94/motion-controller.js"></script>
 
-<script id="v355-budget-selection-layout-script" src="./js/budget-selection-layout.js"></script>
+<script id="v355-budget-selection-layout-script" src="./src/js/v3.3.94/budget-selection-layout.js"></script>
 
 
-<script id="department-brief-js" src="./js/department-brief.js"></script>
+<script id="department-brief-js" src="./src/js/v3.3.94/department-brief.js"></script>
 
-<script id="v3375-health-demo" src="./js/health-demo.js"></script>
+<script id="v3375-health-demo" src="./src/js/v3.3.94/health-demo.js"></script>
 </body></html>

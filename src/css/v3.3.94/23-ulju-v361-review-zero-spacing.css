@@ -1,0 +1,7 @@
+
+/* v3.3.61: a visual one-space indent only for the empty matching message.
+   All expense data and dashboard layout remain untouched. */
+#dashboard-home .review-quick.rq-zero-state:not(.full-mode) .review-quick-description{
+  box-sizing:border-box;
+  padding-left:.5em;
+}

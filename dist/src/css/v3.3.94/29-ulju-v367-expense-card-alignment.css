@@ -1,0 +1,118 @@
+
+/* v3.3.67 — static 180px project track on desktop; not based on visible rows. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-budget,
+#dashboard-home .stalled-items .stalled-item .rq-budget,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-budget{
+  grid-template-columns:180px minmax(0,1fr);
+  align-items:center;
+  gap:0 9px;
+  margin:0 0 12px;
+  line-height:20px;
+}
+/* One shared visual centre for project text, stat code and stat title. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-project,
+#dashboard-home .stalled-items .stalled-item .rq-project,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-project{
+  display:block;
+  height:20px;
+  line-height:20px;
+  font-size:13px;
+  letter-spacing:-.22px;
+  align-self:center;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-stat,
+#dashboard-home .stalled-items .stalled-item .rq-stat,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-stat{
+  display:flex;
+  align-items:center;
+  align-self:center;
+  min-height:20px;
+  gap:6px;
+  line-height:20px;
+}
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-stat > :not(.rq-stat-code),
+#dashboard-home .stalled-items .stalled-item .rq-stat > :not(.rq-stat-code),
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-stat > :not(.rq-stat-code){
+  line-height:20px;
+  align-self:center;
+}
+/* Keep the vertically centred, compact 3px/2px stat badge from v3.3.66. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-stat-code,
+#dashboard-home .stalled-items .stalled-item .rq-stat-code,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-stat-code{
+  flex:0 0 auto;
+  align-self:center;
+}
+/* Matching and handled actions: halve unused left/right space inside buttons,
+   while keeping the shared right-hand column and right-aligned outer edges. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-actions,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-actions{
+  justify-content:flex-end;
+  gap:7px;
+}
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-actions button,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-actions button{
+  flex:0 0 66px;
+  width:66px;
+  min-width:66px;
+  max-width:66px;
+  padding-left:5px;
+  padding-right:5px;
+  gap:4px;
+}
+/* Follow-up right cell: recorded date with its aging badge on the next line. */
+#dashboard-home .stalled-items .stalled-item .stalled-tail{
+  align-items:flex-end;
+  justify-content:center;
+  gap:7px;
+}
+#dashboard-home .stalled-items .stalled-item .stalled-tail .stalled-context{
+  display:block;
+  overflow:visible;
+  text-overflow:clip;
+  white-space:normal;
+  overflow-wrap:normal;
+  word-break:keep-all;
+  font-size:10.5px;
+  line-height:1.4;
+  text-align:right;
+}
+#dashboard-home .stalled-items .stalled-item .stalled-tail .stalled-age{
+  align-self:center;
+}
+@media(max-width:700px){
+  /* Compact view: project first, code and stat name together on the next row.
+     Their badges do not wrap apart even at 320px. */
+  #dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-budget,
+  #dashboard-home .stalled-items .stalled-item .rq-budget,
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-budget{
+    grid-template-columns:minmax(0,1fr);
+    row-gap:2px;
+  }
+  #dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-stat,
+  #dashboard-home .stalled-items .stalled-item .rq-stat,
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-stat{
+    flex-wrap:nowrap;
+  }
+  /* On narrow screens the full date has its own right-aligned line,
+     instead of being chopped into the 120px right-hand track. */
+  #dashboard-home .stalled-items > .review-quick-item.stalled-item > .stalled-tail{
+    grid-column:1 / -1;
+    grid-row:3;
+    width:100%;
+    max-width:100%;
+    justify-self:end;
+    margin-top:3px;
+    gap:4px;
+  }
+  #dashboard-home .stalled-items .stalled-item .stalled-tail .stalled-context{
+    white-space:nowrap;
+  }
+  #dashboard-home .stalled-items .stalled-item .stalled-tail .stalled-age{
+    align-self:flex-end;
+  }
+}
+

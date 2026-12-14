@@ -1,0 +1,43 @@
+
+/* v3.3.66: restore the monetary amounts to their pre-unification app font.
+   Other expense-related text uses the embedded NanumGothic consistently. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items > .review-quick-item > .rq-amount,
+#dashboard-home .stalled-items > .review-quick-item.stalled-item > .rq-amount.stalled-money,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item > .rq-amount {
+  font-family:'NanumBarunGothic','나눔바른고딕','Nanum Barun Gothic','Malgun Gothic','Apple SD Gothic Neo',sans-serif !important;
+}
+/* The two list tabs must always share the same typeface and control treatment. */
+#dashboard-home .review-quick .review-quick-description,
+#dashboard-home .review-quick .review-quick-head,
+#dashboard-home .review-quick .review-quick-done,
+#dashboard-home .review-quick .review-quick-items,
+#dashboard-home .review-quick .review-quick-expand,
+#dashboard-home .review-quick #execution-panel,
+#dashboard-home .review-quick #execution-panel .ex-counters,
+#dashboard-home .review-quick #execution-panel .ex-actions,
+#dashboard-home .review-quick #execution-panel .ex-actions select,
+#dashboard-home .review-quick #execution-panel .ex-actions option,
+#dashboard-home .review-quick #execution-panel .ex-actions input,
+#dashboard-home .review-quick #execution-panel .ex-batch-toolbar,
+#dashboard-home .review-quick #execution-panel .ex-records,
+#dashboard-home .review-quick #execution-panel .ex-empty,
+#dashboard-home .review-quick #execution-panel .ex-pages,
+#dashboard-home .stalled-expense-card,
+#dashboard-home .stalled-expense-card select,
+#dashboard-home .stalled-expense-card option {
+  font-family:'NanumGothic','나눔고딕',sans-serif !important;
+}
+#dashboard-home .review-quick #execution-panel .ex-actions input::placeholder {
+  font-family:'NanumGothic','나눔고딕',sans-serif;
+}
+/* Keep all code badges vertically centered, 3px above / 2px below. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .onsalim-stat-badge.rq-stat-code,
+#dashboard-home .stalled-items .stalled-item .onsalim-stat-badge.rq-stat-code,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .onsalim-stat-badge.rq-stat-code {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:0 !important;
+  padding:3px 7px 2px !important;
+  line-height:1.2;
+}

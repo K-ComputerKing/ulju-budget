@@ -1,0 +1,19 @@
+
+/* 3.3.42: In the Our Team Budget Box, set only profile nicknames to embedded NanumSquare Bold. */
+#profile-gate #profile-picker-cards .profile-card-name {
+  font-family: 'NanumSquare', '나눔스퀘어', sans-serif;
+  font-weight: 700;
+}
+/* 3.3.42: Match the edit button to the notice toggle typography and size.
+   The toolbar remains outside/above the first team card. */
+#profile-gate .profile-picker-toolbar {
+  height:auto;
+  min-height:42px;
+}
+#profile-gate .profile-picker-toolbar .profile-gate-edit {
+  font-size:13px;
+  line-height:normal;
+  padding:10px 20px;
+  min-height:40px;
+  min-width:104px;
+}

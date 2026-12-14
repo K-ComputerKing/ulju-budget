@@ -1,0 +1,265 @@
+
+/* v3.3.65 – fixed-column shared expense cards and compact stat badges.
+   Show up to 13 characters of a project name and a native title tooltip for
+   the full name; desktop track is fixed at 180px, smaller fixed breakpoints.
+   All 3 contexts (matching, stalled, confirmed) share the same title rule. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-budget,
+#dashboard-home .stalled-items .stalled-item .rq-budget,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-budget{
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr);
+  align-items:center;
+  column-gap:9px;
+  row-gap:0;
+  min-width:0;
+  margin:0 0 3px;
+  line-height:1.36;
+}
+/* Half the old 4px top/bottom padding, no 25px min-height pushing rows. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .onsalim-stat-badge.rq-stat-code,
+#dashboard-home .stalled-items .stalled-item .onsalim-stat-badge.rq-stat-code,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .onsalim-stat-badge.rq-stat-code{
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  vertical-align:middle;
+  min-height:0 !important;
+  padding:3px 7px 2px !important;
+  font-family:'NanumGothic','나눔고딕',sans-serif;
+  font-size:11px !important;
+  font-weight:700;
+  line-height:1.2;
+  border-radius:6px;
+}
+/* Full-mode list includes both '미확인 지출' and '확인완료 지출'.
+   They are rendered by the SAME ex-unified-item builder and this shared CSS. */
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records > .review-quick-item.ex-unified-item{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 120px 188px;
+  align-items:center;
+  gap:6px 12px;
+  padding:9px 12px;
+  margin:0;
+  border:1px solid #e3eaf3;
+  background:#fff;
+  border-radius:11px;
+  min-width:0;
+  font-family:'NanumGothic','나눔고딕',sans-serif;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records > .review-quick-item.ex-unified-item.ex-with-check{
+  grid-template-columns:28px minmax(0,1fr) 120px 188px;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-record-info{
+  position:relative;
+  min-width:0;
+  padding-right:106px;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-project{
+  display:block;
+  min-width:0;
+  font:700 13px/1.36 'NanumGothic','나눔고딕',sans-serif;
+  color:#3B597E;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-stat{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 6px;
+  min-width:0;
+  font:700 12px/1.36 'NanumGothic','나눔고딕',sans-serif;
+  color:#50739C;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-expense-name{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  color:#1f334d;
+  font:700 15px/1.38 'NanumGothic','나눔고딕',sans-serif;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-expense-name .ex-expense-text{
+  display:block;
+  font:inherit;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-expense-name .ex-stage{
+  box-sizing:border-box;
+  position:absolute !important;
+  top:50% !important;
+  right:0 !important;
+  bottom:auto !important;
+  left:auto !important;
+  display:inline-flex;
+  width:96px;
+  min-height:24px;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  margin:0;
+  padding:0;
+  transform:translateY(-50%) !important;
+  font:400 11px/1.3 'NanumGothic','나눔고딕',sans-serif;
+  text-align:center;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .ex-stage-dot{
+  flex:0 0 6px;
+  width:6px;
+  height:6px;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item > .rq-amount{
+  box-sizing:border-box;
+  display:block;
+  position:static;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  grid-column:auto;
+  grid-row:auto;
+  justify-self:end;
+  color:#1e3959;
+  font:700 18px/1.35 'NanumGothic','나눔고딕',sans-serif;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  text-align:right;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item.large-amount > .rq-amount{font-size:15px;}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item > .rq-actions{
+  box-sizing:border-box;
+  grid-column:auto;
+  grid-row:auto;
+  justify-self:stretch;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+  width:188px;
+  min-width:0;
+  margin:0;
+}
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item .rq-actions button{
+  box-sizing:border-box;
+  display:inline-flex;
+  flex:0 0 89px;
+  width:89px;
+  min-width:89px;
+  max-width:89px;
+  height:36px;
+  min-height:36px;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:0 7px;
+  border-radius:8px;
+  font:700 12px 'NanumGothic','나눔고딕',sans-serif;
+}
+/* Fixed widths per breakpoint: neither font measurement nor record content
+   can change the stat code's starting column. */
+@media(max-width:1450px){
+  #dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-budget,
+  #dashboard-home .stalled-items .stalled-item .rq-budget,
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-budget{
+    grid-template-columns:180px minmax(0,1fr);
+  }
+}
+@media(max-width:1150px){
+  #dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-budget,
+  #dashboard-home .stalled-items .stalled-item .rq-budget,
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-budget{
+    grid-template-columns:180px minmax(0,1fr);
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item{
+    grid-template-columns:minmax(0,1fr) 120px;
+    row-gap:7px;
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item.ex-with-check{
+    grid-template-columns:28px minmax(0,1fr) 120px;
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item > .rq-record-info{
+    grid-column:1 / -1;
+    grid-row:1;
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item.ex-with-check > .rq-record-info{
+    grid-column:2 / -1;
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item > .rq-amount{
+    grid-column:1;
+    grid-row:2;
+    justify-self:start;
+    text-align:left;
+    width:auto;
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item.ex-with-check > .rq-amount{grid-column:2;}
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item > .rq-actions{
+    grid-column:1 / -1;
+    grid-row:3;
+    width:100%;
+    justify-self:end;
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item.ex-with-check > .rq-actions{
+    grid-column:2 / -1;
+  }
+}
+@media(max-width:700px){
+  #dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-budget,
+  #dashboard-home .stalled-items .stalled-item .rq-budget,
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-budget{
+    grid-template-columns:140px minmax(0,1fr);
+    column-gap:7px;
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item{
+    padding:9px 10px;
+    column-gap:8px;
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item .rq-record-info{padding-right:88px;}
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item .rq-expense-name .ex-stage{width:82px;font-size:10px;}
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item > .rq-amount{font-size:16px;}
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .ex-unified-item .rq-actions button{
+    flex:1 1 0;
+    min-width:0;
+    max-width:none;
+    width:auto;
+  }
+}
+@media(max-width:370px){
+  #dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-budget,
+  #dashboard-home .stalled-items .stalled-item .rq-budget,
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-budget{
+    grid-template-columns:116px minmax(0,1fr);
+  }
+}
+
+/* Project preview remains a single line at any fixed breakpoint; long names
+   are capped at 13 characters in JS, and native title exposes the full name. */
+#dashboard-home .review-quick:not(.full-mode) #review-quick-items .rq-project,
+#dashboard-home .stalled-items .stalled-item .rq-project,
+#dashboard-home .review-quick.full-mode #execution-panel .ex-records .ex-unified-item .rq-project{
+  display:block;
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  word-break:normal;
+  overflow-wrap:normal;
+}
+#dashboard-home .review-quick .rq-project.is-truncated,
+#dashboard-home .stalled-items .rq-project.is-truncated{cursor:help;}
+
+/* The full pending/confirmed view also fits very narrow mobile screens. */
+@media(max-width:370px){
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .review-quick-item.ex-unified-item{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #dashboard-home .review-quick.full-mode #execution-panel .ex-records > .review-quick-item.ex-unified-item.ex-with-check{
+    grid-template-columns:28px minmax(0,1fr);
+  }
+}
+

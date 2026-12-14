@@ -1,0 +1,26 @@
+
+/* v3.3.68 — follow-up card: aging pill above the record date, as in the supplied reference. */
+#dashboard-home .stalled-items .stalled-item .stalled-tail{
+  flex-direction:column-reverse;
+  align-items:flex-end;
+  justify-content:center;
+  gap:5px;
+}
+#dashboard-home .stalled-items .stalled-item .stalled-tail .stalled-age{
+  align-self:flex-end;
+}
+/* Retain the help text's size/colour/spacing; revert only its font to the original default. */
+#dashboard-home .stalled-expense-card .stalled-foot{
+  font-family:'NanumBarunGothic','나눔바른고딕','Nanum Barun Gothic','Malgun Gothic','Apple SD Gothic Neo',sans-serif !important;
+}
+/* Main dashboard only: align the comparison heading and subtitle with the other card headings. */
+#dashboard-home #current-history-comparison > .hist-project-heading{
+  padding-left:20px;
+}
+#dashboard-home #current-history-comparison > .hist-project-heading h3{
+  color:#406aa0;
+}
+@media(max-width:700px){
+  #dashboard-home #current-history-comparison > .hist-project-heading{padding-left:14px;}
+  #dashboard-home .stalled-items .stalled-item .stalled-tail .stalled-age{align-self:flex-end;}
+}

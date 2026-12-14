@@ -1,0 +1,183 @@
+
+/* v3.3.62: Follow-up card only — two anchored columns and embedded NanumGothic.
+   Does not change the execution classification, amount or stale-day filters. */
+#dashboard-home .stalled-expense-card,
+#dashboard-home .stalled-expense-card button,
+#dashboard-home .stalled-expense-card select {
+  font-family:'NanumGothic','나눔고딕',sans-serif !important;
+}
+#dashboard-home .stalled-expense-card .stalled-filter,
+#dashboard-home .stalled-expense-card .stalled-filter select {
+  font-size:12px !important;
+  font-weight:650 !important;
+  line-height:1.45;
+}
+#dashboard-home .stalled-items .review-quick-item.stalled-item {
+  grid-template-columns:minmax(0,1fr) auto 144px;
+  column-gap:12px;
+  row-gap:10px;
+  padding:14px 14px;
+  align-items:center;
+}
+#dashboard-home .stalled-item .rq-budget {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:16px;
+  row-gap:5px;
+  align-items:start;
+  margin-bottom:10px;
+}
+#dashboard-home .stalled-item .stalled-field {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  gap:3px;
+}
+#dashboard-home .stalled-item .stalled-field-label {
+  font-size:11px;
+  line-height:1.35;
+  font-weight:400;
+  color:#8a98ab;
+}
+#dashboard-home .stalled-item .rq-project {
+  display:block;
+  width:100%;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.48;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+#dashboard-home .stalled-item .rq-stat {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px 7px;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.48;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#dashboard-home .stalled-item .rq-stat-code {
+  flex:0 0 auto;
+  font-size:11px;
+  font-weight:700;
+}
+#dashboard-home .stalled-item .stalled-stat-name {
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+#dashboard-home .stalled-item .rq-expense-name {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 96px;
+  align-items:center;
+  column-gap:10px;
+  width:100%;
+  margin:0;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.55;
+}
+#dashboard-home .stalled-item .rq-expense-name .ex-expense-text {
+  grid-column:1;
+  min-width:0;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+#dashboard-home .stalled-item .rq-expense-name .ex-stage {
+  position:static !important;
+  top:auto !important;
+  right:auto !important;
+  grid-column:2;
+  width:96px;
+  min-height:0;
+  transform:none !important;
+  justify-self:end;
+  justify-content:center;
+  margin:0;
+  padding:0;
+  font-size:11px;
+  font-weight:400;
+  line-height:1.4;
+  text-align:center;
+}
+#dashboard-home .stalled-item .stalled-age {
+  font-size:12px;
+  font-weight:400;
+  line-height:1.4;
+}
+#dashboard-home .stalled-items .stalled-item .stalled-money-stack {
+  position:static;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  justify-self:end;
+  width:144px;
+  min-width:144px;
+  height:auto;
+  min-height:0;
+  gap:3px;
+}
+#dashboard-home .stalled-items .stalled-item .stalled-money-stack .rq-amount.stalled-money {
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  font-size:18px !important;
+  font-weight:700;
+  line-height:1.45;
+  text-align:right;
+}
+#dashboard-home .stalled-items .stalled-item .stalled-money-stack .stalled-context {
+  display:block;
+  position:static;
+  width:100%;
+  margin:0;
+  font-size:11px;
+  font-weight:400;
+  line-height:1.45;
+  color:#7a8ca4;
+  text-align:right;
+  white-space:nowrap;
+}
+#dashboard-home .stalled-expense-card .stalled-expand {
+  font-size:12px;
+  font-weight:700;
+}
+#dashboard-home .stalled-expense-card .stalled-foot {
+  font-size:11px;
+}
+@media(max-width:940px) {
+  #dashboard-home .stalled-items .review-quick-item.stalled-item {
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:10px 12px;
+  }
+  #dashboard-home .stalled-item .rq-record-info {grid-column:1 / -1;grid-row:1;}
+  #dashboard-home .stalled-item .stalled-age {grid-column:1;grid-row:2;justify-self:start;}
+  #dashboard-home .stalled-items .stalled-item .stalled-money-stack {grid-column:2;grid-row:2;}
+}
+@media(max-width:480px) {
+  #dashboard-home .stalled-items .review-quick-item.stalled-item {padding:12px 11px;}
+  #dashboard-home .stalled-item .rq-budget {column-gap:12px;}
+  #dashboard-home .stalled-item .rq-expense-name {
+    grid-template-columns:minmax(0,1fr);
+    row-gap:4px;
+  }
+  #dashboard-home .stalled-item .rq-expense-name .ex-stage {
+    grid-column:1;
+    justify-self:start;
+    justify-content:flex-start;
+    text-align:left;
+  }
+  #dashboard-home .stalled-items .stalled-item .stalled-money-stack {
+    width:140px;
+    min-width:140px;
+  }
+}

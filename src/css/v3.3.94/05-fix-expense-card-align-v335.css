@@ -1,0 +1,70 @@
+
+/* v3.3.35 — follow-up amount/date column and state indicator alignment.
+   Presentation only: no amounts, dates, or execution status are changed. */
+#dashboard-home .stalled-item .stalled-money-stack{
+  width:136px;
+  min-width:136px;
+  align-items:center;
+  justify-self:end;
+  gap:5px;
+}
+#dashboard-home .stalled-item .stalled-money-stack .rq-amount.stalled-money{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  text-align:center;
+}
+#dashboard-home .stalled-item .stalled-money-stack .stalled-context{
+  display:block;
+  width:100%;
+  margin:0;
+  text-align:center;
+}
+/* Use the centre of the entire record-information area, vertically and horizontally,
+   for both the dot and the status label, not the lower expense-name line. */
+#dashboard-home .review-quick-item.stalled-item .rq-record-info,
+#dashboard-home .review-quick-item.ex-unified-item .rq-record-info{
+  position:relative;
+}
+#dashboard-home .review-quick-item.stalled-item .rq-expense-name,
+#dashboard-home .review-quick-item.ex-unified-item .rq-expense-name{
+  grid-template-columns:minmax(0,1fr) 96px;
+  align-items:center;
+}
+#dashboard-home .review-quick-item.stalled-item .rq-expense-name .ex-stage,
+#dashboard-home .review-quick-item.ex-unified-item .rq-expense-name .ex-stage{
+  display:flex;
+  box-sizing:border-box;
+  position:absolute;
+  top:50%;
+  right:0;
+  width:96px;
+  min-width:0;
+  min-height:24px;
+  align-items:center;
+  justify-content:center;
+  justify-self:center;
+  align-self:center;
+  gap:5px;
+  margin:0;
+  padding:0;
+  text-align:center;
+  line-height:1.2;
+  transform:translateY(-50%) !important;
+}
+@media(max-width:460px){
+  #dashboard-home .stalled-item .stalled-money-stack{
+    width:122px;
+    min-width:122px;
+  }
+  #dashboard-home .review-quick-item.stalled-item .rq-expense-name,
+  #dashboard-home .review-quick-item.ex-unified-item .rq-expense-name{
+    grid-template-columns:minmax(0,1fr) 88px;
+    column-gap:6px;
+  }
+  #dashboard-home .review-quick-item.stalled-item .rq-expense-name .ex-stage,
+  #dashboard-home .review-quick-item.ex-unified-item .rq-expense-name .ex-stage{
+    width:88px;
+  }
+}

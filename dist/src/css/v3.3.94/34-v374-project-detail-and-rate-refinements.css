@@ -1,0 +1,67 @@
+
+/* v3.3.74 – Align the modal control typography with the dashboard source-status bar.
+   The same embedded NanumGothic used outside now renders the year/date controls. */
+#dashboard-home #simple-modal:not(.stat-detail) .stat-fiscal-choice label,
+#dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair label{
+  font-family:'NanumGothic','나눔고딕',sans-serif;
+  font-size:15.84px;
+  font-weight:800;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-fiscal-choice select{
+  font-family:'NanumGothic','나눔고딕',sans-serif;
+  font-size:14.4px;
+  font-weight:700;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair input[type="date"]{
+  font-family:'NanumGothic','나눔고딕',sans-serif;
+  font-size:13.4px;
+  font-weight:700;
+}
+/* Only double the gap *within* each label + field pair (8px -> 16px).
+   Retain 40px between the three groups and keep the entire line centered. */
+#dashboard-home #simple-modal:not(.stat-detail) .stat-report-panel{
+  justify-content:center;
+}
+#dashboard-home #simple-modal:not(.stat-detail) .stat-fiscal-choice,
+#dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair{
+  gap:16px;
+  justify-content:center;
+}
+/* Move the main execution number to the vertical centre of the budget values.
+   Shift its bar together; leave the other three summary cards untouched. */
+#dashboard-home .simple-metrics > .rate-metric .simple-value,
+#dashboard-home .simple-metrics > .rate-metric .simple-thinbar{
+  position:relative;
+  top:13.5px;
+}
+/* The statistical amount and progress bar must be visually 8px apart.
+   On desktop the 37px doughnut vertically centres the 23px bar (+7px),
+   hence 1px row gap. On smaller layouts use the matching grid row gaps. */
+#dashboard-home #simple-modal:not(.stat-detail) .stat-metrics{
+  row-gap:1px;
+}
+@media(max-width:750px){
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-metrics{
+    row-gap:5.2px;
+  }
+}
+@media(max-width:700px){
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-fiscal-choice select{font-size:14px}
+  #dashboard-home #simple-modal:not(.stat-detail) .v372-date-pair input[type="date"]{font-size:13px}
+}
+@media(max-width:640px){
+  #dashboard-home .simple-metrics > .rate-metric .simple-value,
+  #dashboard-home .simple-metrics > .rate-metric .simple-thinbar{
+    top:11px;
+  }
+}
+@media(max-width:460px){
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-metrics{
+    row-gap:7.75px;
+  }
+}
+@media(max-width:380px){
+  #dashboard-home #simple-modal:not(.stat-detail) .stat-metrics{
+    row-gap:8px;
+  }
+}

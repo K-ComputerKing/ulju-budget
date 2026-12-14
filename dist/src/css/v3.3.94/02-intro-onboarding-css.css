@@ -1,0 +1,251 @@
+
+/* center the actual YYYY-MM-DD field text, keeping the calendar trigger at the right. */
+#dashboard-home .source-status .date-wrap .funding-source-date {
+  text-align:center!important;
+  text-indent:0!important;
+  /* Reserve the calendar's width, so the date is centered in the visible text area. */
+  padding-left:0!important;
+  padding-right:29px!important;
+  box-sizing:border-box!important;
+  font-variant-numeric:tabular-nums;
+}
+/* visible, safe deletion affordances inside profile management only. */
+.profile-manager .profile-delete{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #e6b7bb;border-radius:9px;background:#fff4f4;color:#ad414c;
+  font-weight:800;cursor:pointer;
+}
+.profile-manager .profile-delete:hover{background:#ffe5e6;color:#962a39}
+.profile-manager .profile-delete[hidden]{display:none!important}
+.profile-manager .profile-card-delete{
+  position:absolute;top:3px;right:3px;z-index:2;width:26px;height:26px;padding:3px;
+  box-shadow:0 1px 7px rgba(23,38,56,.22);border-radius:50%;
+}
+.profile-manager .profile-card-delete:disabled,.profile-manager .profile-editor-delete:disabled{opacity:.35;cursor:not-allowed}
+.profile-manager .profile-editor-delete{margin-right:auto;padding:10px 14px}
+.profile-manager .profile-delete:focus-visible{outline:2px solid #a93748;outline-offset:2px}
+/* standalone zero-allocation guide, sized like the budget overview sections. */
+#intro-empty-onboarding[hidden]{display:none!important}
+#intro-empty-onboarding{
+  position:fixed;inset:0;z-index:2100;display:flex;justify-content:center;align-items:center;
+  padding:16px;background:rgba(20,43,70,.56);backdrop-filter:blur(4px);
+}
+#intro-empty-onboarding .intro-dialog{
+  width:min(1150px,96vw);max-height:calc(100dvh - 32px);position:relative;
+  display:flex;flex-direction:column;overflow:hidden;background:#fff;
+  border:1px solid #dce8f9;border-radius:22px;
+  box-shadow:0 28px 95px rgba(9,35,73,.3);
+}
+#intro-empty-onboarding .intro-imagebox{
+  overflow:auto;min-height:0;max-height:calc(100dvh - 118px);background:#e9f4ff;
+}
+#intro-empty-onboarding .intro-imagebox img{
+  width:100%;height:auto;max-height:calc(100dvh - 118px);display:block;
+  object-fit:contain;object-position:center;margin:0 auto;
+}
+#intro-empty-onboarding .intro-close{
+  position:absolute;right:13px;top:13px;z-index:2;
+  display:grid;place-items:center;width:36px;height:36px;padding:0;
+  border:1px solid rgba(157,184,221,.75);border-radius:50%;
+  background:rgba(255,255,255,.94);color:#315b90;font-size:24px;line-height:1;
+  box-shadow:0 2px 12px rgba(23,52,99,.13);
+}
+#intro-empty-onboarding .intro-close:hover{background:#eef5ff}
+#intro-empty-onboarding .intro-footer{
+  display:flex;justify-content:center;align-items:center;
+  padding:14px 20px 16px;flex:none;background:#fff;
+}
+#intro-empty-onboarding .intro-picker{
+  min-width:224px;padding:12px 22px;border:0;border-radius:12px;
+  background:linear-gradient(100deg,#2267bb,#184f98);color:#fff;
+  box-shadow:0 5px 16px rgba(29,90,161,.2);
+  font-size:15px;font-weight:800;letter-spacing:-.3px;
+}
+#intro-empty-onboarding .intro-picker:hover{filter:brightness(1.08)}
+#intro-empty-onboarding button:focus-visible{outline:3px solid #f7c85c;outline-offset:2px}
+@media(max-width:700px){
+  #intro-empty-onboarding{padding:10px}
+  #intro-empty-onboarding .intro-dialog{width:100%;max-height:calc(100dvh - 20px);border-radius:16px}
+  /* Keep the three panels legible and swipeable on narrow screens. */
+  #intro-empty-onboarding .intro-imagebox{overflow-x:auto;overflow-y:auto}
+  #intro-empty-onboarding .intro-imagebox img{width:900px;max-width:none;max-height:none}
+  #intro-empty-onboarding .intro-picker{width:100%;min-width:0;font-size:14px}
+  #intro-empty-onboarding .intro-footer{padding:11px 14px 14px}
+}
+@media(prefers-reduced-motion:reduce){#intro-empty-onboarding *{scroll-behavior:auto}}
+
+/* 상단 안내 띠 · 저장 실패 경고 (2단계 추가) */
+.app-notice-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:6px 14px;background:#FFF4D6;color:#5A4300;border-bottom:1px solid #F0D48A;font-size:13px;line-height:1.4}
+.app-notice-bar[hidden]{display:none}
+.app-notice-extra{font-weight:600}.app-notice-extra.warn{color:#9A1B1B}.app-notice-extra.info{color:#1B4F9A}
+.app-notice-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.dept-select-wrap{font-size:13px;color:#2d4d77;display:inline-flex;align-items:center;gap:4px}.dept-select-wrap select{font:inherit;padding:2px 6px;border-radius:6px;border:1px solid #b9c9df;background:#fff}.app-dept-badge{font-weight:700;color:#1B4F9A;margin-right:6px}
+.app-version{font-family:'NanumBarunGothic','나눔바른고딕','Nanum Barun Gothic','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12px;opacity:.75}
+.app-notice-dismiss{border:1px solid #D9B65A;background:#fff;border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer}
+#storage-fail-dialog{position:fixed;inset:0;z-index:99999;background:rgba(20,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.storage-fail-card{background:#fff;border-radius:14px;max-width:460px;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.storage-fail-card h2{margin:0 0 10px;font-size:18px;color:#9A1B1B}.storage-fail-card p{margin:6px 0;font-size:14px;line-height:1.5}
+.storage-fail-reason{color:#666;font-size:12px}
+.storage-fail-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.storage-fail-actions button{padding:8px 14px;border-radius:8px;border:1px solid #ccc;background:#f6f6f6;cursor:pointer}
+#storage-fail-backup{background:#1B4F9A;color:#fff;border-color:#1B4F9A}
+
+/* v3.3 — 담기 모달: 입력란(배경 없음) + 통계목 배분 원그래프 */
+#bulkmodal .bulk-pie-row{display:flex;align-items:center;gap:14px;min-width:0}
+#bulkmodal .bulk-pie{flex:0 0 118px;width:118px;height:118px}
+#bulkmodal .bulk-pie-side{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+#bulkmodal .bulkitem-moneyline input{background:#fff;border:1px solid #a8c0e7;border-radius:8px;padding:9px 11px;font-size:17px;font-weight:850;text-align:right;color:#17243A;font-variant-numeric:tabular-nums;width:100%;min-width:0}
+#bulkmodal .bulkitem-moneyline input.is-over{border-color:#da4a53;color:#9e1c27;outline:2px solid #f3c4c7}
+#bulkmodal .bulk-pie-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:#3f5676;line-height:1.5}
+#bulkmodal .bulk-legend-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#bulkmodal .bulk-legend-item i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+#bulkmodal .bulk-legend-item.is-new i{background:linear-gradient(135deg,rgba(255,255,255,.40),rgba(255,255,255,.03) 55%,rgba(18,48,88,.12)),var(--c)}
+#bulkmodal .bulk-legend-item em{font-style:normal;font-size:12px}
+#bulkmodal .bulk-legend-item b{font-variant-numeric:tabular-nums;color:#17243A}
+#bulkmodal .bulk-legend-item small{color:#7b8ea8}
+#bulkmodal .bulk-clamp-note:empty{display:none}
+#bulkmodal .bulk-clamp-note{font-size:11px;color:#8c6323;background:#fff9e9;border-radius:7px;padding:6px 9px;line-height:1.5}
+@media(max-width:760px){#bulkmodal .bulk-pie{flex-basis:92px;width:92px;height:92px}#bulkmodal .bulkitem-moneyline input{font-size:15px}}
+
+/* v3.3 — 통계목 상세 산출내역 카드 (집행기준 카드와 같은 톤) */
+#simple-modal.stat-detail .calc-nature{margin:0 0 18px;padding:17px 21px;border:1px solid #dce6f1;background:linear-gradient(125deg,#f7f9fd,#fff);border-radius:17px;color:#223E61;box-shadow:0 4px 18px rgba(45,74,119,.035)}
+.calc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.calc-heading h3{margin:0;font-size:18px;font-weight:850;color:#23456F;letter-spacing:-.4px}
+.calc-heading small{display:block;margin-top:3px;font-size:11px;color:#6483A7}
+.calc-toggle{background:#fff;color:#275993;border:1px solid #ccd9e9;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.calc-toggle:hover{background:#eef5fd}
+.calc-summary{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:12px}
+.calc-sum-item{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e3eaf3;border-radius:9px;padding:5px 10px;font-size:12px;color:#314D71;max-width:100%}
+.calc-sum-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.calc-sum-item b{font-variant-numeric:tabular-nums;color:#17243A;white-space:nowrap}
+.calc-sum-more{align-self:center;font-size:11px;color:#6c7c94}
+.calc-body{margin-top:12px}
+.calc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.calc-tab{font-size:11px;padding:5px 10px;border-radius:8px;border:1px solid #d7e2ef;background:#fff;color:#31577f}
+.calc-tab.is-active{background:#2b5f9a;color:#fff;border-color:#2b5f9a}
+.calc-phase{max-height:260px;overflow-y:auto;border:1px solid #e3eaf3;border-radius:10px;background:#fff;padding:6px 10px}
+.calc-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px dashed #eef2f7;font-size:12.5px;line-height:1.5;color:#314D71}
+.calc-row:last-child{border-bottom:0}
+.calc-row.d0{font-weight:800;color:#23456F}
+.calc-row.d1{padding-left:14px}.calc-row.d2{padding-left:28px;color:#4d6688}.calc-row.d3{padding-left:42px;color:#4d6688}
+.calc-mark{color:#8aa0bd;font-size:11px}
+.calc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calc-calc{font-size:11px;color:#7b8ea8;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.calc-amt{font-variant-numeric:tabular-nums;white-space:nowrap;color:#17243A;min-width:84px;text-align:right}
+@media(max-width:650px){#simple-modal.stat-detail .calc-nature{padding:14px}.calc-heading h3{font-size:16px}.calc-row{grid-template-columns:16px minmax(0,1fr) auto;font-size:12px}.calc-calc{display:none}.calc-sum-item span{max-width:160px}}
+
+/* v3.3.27: Restore original typography everywhere except sidebar and main greeting. */
+.side-nav, .side-nav * {font-family:'NanumSquare','나눔스퀘어',sans-serif!important}
+#dashboard-home .dash-title, #dashboard-home .dash-title * {font-family:'NanumSquare','나눔스퀘어',sans-serif!important}
+/* Replace rasterized sidebar text with the selectable native labels, retaining bookmark tabs. */
+.side-nav .side-link span{opacity:1!important;visibility:visible!important}
+.side-nav .side-link::before,.side-nav .side-budget-child::before,
+.side-nav .side-budget-heading::before{content:none!important;background:none!important}
+.side-nav .side-heading-graphic{
+  display:block;flex:0 0 auto!important;width:auto!important;height:auto!important;
+  padding:0;background:none!important;font-size:28px;font-weight:800;
+  line-height:1.25;letter-spacing:-.65px;color:#F6FAF1;
+}
+.side-nav .side-label>small,.side-nav .side-label.role-admin>small{
+  display:block!important;flex:0 0 auto!important;width:auto!important;height:auto!important;
+  padding:0;background:none!important;text-indent:0!important;
+  font-size:18px!important;font-weight:700;line-height:1.28!important;
+  color:#E6F1DE!important;overflow:visible;white-space:nowrap;
+}
+.side-nav .side-budget-heading{color:#F2F7ED!important;font-weight:800}
+.side-nav .side-budget-heading span{display:inline;opacity:1!important;color:inherit!important}
+@media(min-width:701px) and (max-width:1750px){
+ .side-nav .side-heading-graphic{font-size:27px}
+ .side-nav .side-label>small,.side-nav .side-label.role-admin>small{font-size:18px!important}
+}
+@media(max-width:700px){
+ .side-nav .side-link span{display:inline!important;opacity:1!important}
+}
+
+/* v3.3.28: keep the profile picker comfortably below the browser top edge,
+   matching the supplied reference screenshot. The sheet/dashboard is unchanged. */
+#profile-gate.show{
+  align-items:flex-start;
+  justify-content:center;
+  padding:clamp(150px,22vh,225px) 12px 38px;
+  overflow-y:auto;
+}
+#profile-gate .profile-picker-scene{
+  margin:0 auto;
+  flex:0 1 930px;
+  min-width:0;
+}
+#profile-gate #app-notice-restore.notice-is-off{
+  background:#f3f7fc;
+  border-color:#d4dfed;
+}
+@media (max-width:700px), (max-height:660px){
+  #profile-gate.show{padding:clamp(35px,8vh,75px) 10px 32px}
+}
+
+/* v3.3.29 — use the embedded, small-size-stable NanumGothic for only the yellow-boxed controls.
+   Sidebar and greeting continue to use NanumSquare. Other typography stays rolled back. */
+.top .fiscal-year-head, .top .fiscal-year-head label, .top .fiscal-year-head select,
+.top .demo-switch #open-profile-picker, .top .demo-switch #open-profile-picker span,
+#dashboard-home .source-status .viewer-source-field label,
+#dashboard-home .source-status .viewer-source-field select,
+#dashboard-home .source-status .date-wrap .funding-source-date,
+#dashboard-home .review-quick-head .review-quick-title,
+#dashboard-home .review-quick-head .review-quick-title strong,
+#dashboard-home .review-quick-head .review-quick-open,
+#dashboard-home .stalled-head .stalled-title,
+#dashboard-home .stalled-head .stalled-title strong {
+  font-family:'NanumGothic','나눔고딕',sans-serif !important;
+  font-synthesis:none;
+}
+.top .fiscal-year-head select, .top .demo-switch #open-profile-picker,
+#dashboard-home .source-status .viewer-source-field select,
+#dashboard-home .source-status .date-wrap .funding-source-date,
+#dashboard-home .review-quick-head .review-quick-open {
+  font-weight:700 !important;
+}
+#dashboard-home .review-quick-head .review-quick-title,
+#dashboard-home .review-quick-head .review-quick-title strong,
+#dashboard-home .stalled-head .stalled-title,
+#dashboard-home .stalled-head .stalled-title strong {font-weight:700 !important;letter-spacing:-.3px;}
+/* Remove red-boxed copy entirely from the visible interface. */
+#dashboard-home .stalled-help, #dashboard-home #simple-rate-caption {display:none !important;}
+/* Match stalled-expense cards to the existing 미확인 지출 detail row style. */
+#dashboard-home .stalled-items {display:grid;gap:8px;margin-top:13px;}
+#dashboard-home .stalled-items .review-quick-item.stalled-item {
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+ align-items:center;gap:14px;
+ padding:12px 13px;border:1px solid #e3eaf3;
+ border-radius:11px;background:#fff;min-width:0;
+}
+#dashboard-home .stalled-item .rq-record-info{min-width:0;}
+#dashboard-home .stalled-item .rq-budget{margin-bottom:6px;}
+#dashboard-home .stalled-item .rq-expense-name{margin-bottom:0;}
+#dashboard-home .stalled-item .stalled-context{
+ display:block;margin-top:4px;color:#4979b7;font-size:10px;line-height:1.5;
+ white-space:normal;overflow-wrap:anywhere;
+}
+#dashboard-home .stalled-item .stalled-age{
+ display:block;grid-column:auto;grid-row:auto;justify-self:end;
+ border-radius:20px;background:#f3f7fc;padding:5px 9px;
+ color:#8b704f;font-size:11px;text-align:center;white-space:nowrap;
+}
+#dashboard-home .stalled-item .stalled-age.is-long{background:#fff2f0;color:#b84f4d;}
+#dashboard-home .stalled-item .rq-amount.stalled-money{
+ display:block;grid-column:auto;grid-row:auto;
+ min-width:105px;width:auto;margin-right:0;
+ text-align:right;color:#1e3959;font-size:16px;font-weight:800;
+ line-height:1.45;white-space:nowrap;
+}
+#dashboard-home .stalled-item .rq-expense-name .ex-stage{transform:translateX(-6px);}
+@media(max-width:900px){
+ #dashboard-home .stalled-items .review-quick-item.stalled-item{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;}
+ #dashboard-home .stalled-item .rq-record-info{grid-column:1/-1;}
+ #dashboard-home .stalled-item .stalled-age{grid-column:1;grid-row:2;justify-self:start;}
+ #dashboard-home .stalled-item .rq-amount.stalled-money{grid-column:2;grid-row:2;min-width:0;font-size:15px;}
+}
+@media(max-width:460px){
+ #dashboard-home .stalled-items .review-quick-item.stalled-item{padding:11px 9px;}
+ #dashboard-home .stalled-item .rq-budget{gap:4px 7px;}
+}
+
